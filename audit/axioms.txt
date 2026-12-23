@@ -1,0 +1,271 @@
+H28.halving_lines_28 :
+  IsGreatest
+    {m |
+      ∃ s,
+        s.card = 28 ∧
+          (∀ a ∈ s,
+              ∀ b ∈ s, ∀ c ∈ s, a ≠ b → a ≠ c → b ≠ c → (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1) ≠ 0) ∧
+            ∃ lines,
+              lines.card = m ∧
+                ∀ (ℓ : Set (ℝ × ℝ)),
+                  ℓ ∈ lines ↔
+                    ∃ A B C,
+                      (A ≠ 0 ∨ B ≠ 0) ∧
+                        ℓ = {p | A * p.1 + B * p.2 + C = 0} ∧
+                          {p ∈ s | 0 < A * p.1 + B * p.2 + C}.card = 13 ∧ {p ∈ s | A * p.1 + B * p.2 + C < 0}.card = 13}
+    63
+H28.target : H28.Target
+H28.h28 : IsGreatest H28.Possible 63
+H28.h28_affine :
+  (∀ (s : Finset (ℝ × ℝ)), s.card = 28 → H28.GeneralPosition s → ∃ m ≤ 63, Nonempty (↑(H28.affineLines s) ≃ Fin m)) ∧
+    H28.witness.card = 28 ∧ H28.GeneralPosition H28.witness ∧ Nonempty (↑(H28.affineLines H28.witness) ≃ Fin 63)
+H28.h28_unordered : IsGreatest {m | ∃ s, s.card = 28 ∧ H28.GeneralPosition s ∧ (H28.Local.unordered s).card = m} 63
+H28.word_upper {α : Type} {s : Finset α} (w : H28.Sweep s) (n : s.card = 28) : (H28.Word.count w fun g => g = 14) ≤ 63
+H28.real_to_word (s : Finset H28.Point) (n : s.card = 28) (gp : H28.GeneralPosition s) :
+  ∃ w, H28.halvingCount s = H28.Word.count w fun g => g = 14
+H28.witness_card : H28.witness.card = 28
+H28.witness_gp : H28.GeneralPosition H28.witness
+H28.witness_lines : (H28.halvingLines H28.witness).card = 63
+H28.Finite.Realize.occupancy :
+  (H28.Finite.Realize.Exact 7 9 9 19 H28.Finite.Profile.P799.bands ∧
+      H28.Finite.Realize.Exact 9 7 9 29 H28.Finite.Profile.P979.bands ∧
+        H28.Finite.Realize.Exact 9 9 7 29 H28.Finite.Profile.P997.bands ∧
+          H28.Finite.Realize.Exact 8 8 9 23 H28.Finite.Profile.P889.bands ∧
+            H28.Finite.Realize.Exact 8 9 8 23 H28.Finite.Profile.P898.bands ∧
+              H28.Finite.Realize.Exact 9 8 8 29 H28.Finite.Profile.P988.bands) ∧
+    H28.Finite.Realize.Matches H28.Finite.Profile.P979.band29 H28.Finite.Profile.P997.band29 ∧
+      H28.Finite.Realize.Matches H28.Finite.Profile.P889.band23 H28.Finite.Profile.P898.band23 ∧
+        H28.Finite.Realize.Matches H28.Finite.Profile.P889.band24 H28.Finite.Profile.P898.band24 ∧
+          H28.Finite.Profile.P799.band19.length + H28.Finite.Profile.P979.band29.length +
+                    H28.Finite.Profile.P889.band24.length +
+                  H28.Finite.Profile.P889.band23.length +
+                H28.Finite.Profile.P988.band30.length +
+              H28.Finite.Profile.P988.band29.length =
+            436
+H28.Finite.Profile.Counts.census :
+  H28.Finite.Profile.Counts.all = { equation := 37440, gate13 := 37622, gate12 := 70, gate14 := 4, survivors := 0 }
+H28.Finite.Profile.first_rejections :
+  H28.Finite.Profile.tally 7 9 9 77 H28.Finite.Profile.P799.band19 H28.Finite.Profile.P979.band29
+              H28.Finite.Profile.P997.band29 +
+            H28.Finite.Profile.tally 8 8 9 78 H28.Finite.Profile.P898.band24 H28.Finite.Profile.P889.band24
+              H28.Finite.Profile.P988.band30 +
+          H28.Finite.Profile.tally 8 8 9 77 H28.Finite.Profile.P898.band24 H28.Finite.Profile.P889.band24
+            H28.Finite.Profile.P988.band29 +
+        H28.Finite.Profile.tally 8 8 9 77 H28.Finite.Profile.P898.band24 H28.Finite.Profile.P889.band23
+          H28.Finite.Profile.P988.band30 +
+      H28.Finite.Profile.tally 8 8 9 77 H28.Finite.Profile.P898.band23 H28.Finite.Profile.P889.band24
+        H28.Finite.Profile.P988.band30 =
+    H28.Finite.Profile.report 37440 37622 70 4
+H28.Finite.Profile.allocation_count :
+  H28.Finite.Profile.P799.band19.length * H28.Finite.Profile.P979.band29.length *
+              H28.Finite.Profile.P997.band29.length +
+            H28.Finite.Profile.P898.band24.length * H28.Finite.Profile.P889.band24.length *
+              H28.Finite.Profile.P988.band30.length +
+          H28.Finite.Profile.P898.band24.length * H28.Finite.Profile.P889.band24.length *
+            H28.Finite.Profile.P988.band29.length +
+        H28.Finite.Profile.P898.band24.length * H28.Finite.Profile.P889.band23.length *
+          H28.Finite.Profile.P988.band30.length +
+      H28.Finite.Profile.P898.band23.length * H28.Finite.Profile.P889.band24.length *
+        H28.Finite.Profile.P988.band30.length =
+    75136
+'H28.distinct' does not depend on any axioms
+'H28.certified' depends on axioms: [propext]
+'H28.Motion.cuts_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Motion.Cuts.different' depends on axioms: [propext, Quot.sound]
+'H28.Motion.Cuts.first_arc' depends on axioms: [propext, Quot.sound]
+'H28.Motion.Cuts.second_arc' depends on axioms: [propext, Quot.sound]
+'H28.Motion.Cuts.third_arc' depends on axioms: [propext, Quot.sound]
+'H28.Word.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Word.step_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Word.no_between' does not depend on any axioms
+'H28.Word.restrict_step' does not depend on any axioms
+'H28.Schedule.F_trans' depends on axioms: [propext, Quot.sound]
+'H28.Schedule.switch_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Schedule.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Schedule.event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Budget.lift_of_zone' depends on axioms: [propext, Quot.sound]
+'H28.Budget.Lift.shallow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Budget.Lift.even_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Budget.deep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Budget.free_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Budget.occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.witness_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.witness_gp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.witness_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Word.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Word.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Word.shallow_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Word.central_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Word.total_events' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Word.count_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.shear_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Shear.earlier_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Shear.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Shear.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.real_to_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Window.sum_period' depends on axioms: [propext, Quot.sound]
+'H28.Word.disjoint_stays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Word.stay_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Word.gates_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Trim.exists_of_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Trim.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Trim.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Trim.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Trim.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Trim.recurrence_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Word.s9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Word.deep_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Trim.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.critical_of_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Critical.population' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.word_upper64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.upper64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.target_of_no_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Word.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Word.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Chain.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Chain.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Leg.mass_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Leg.internal_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Outward.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Packed.cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Full.tri_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Full.middle_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Full.small_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Free.none_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Free.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Rows.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Leg.row_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Leg.col_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Chain.assign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Share.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Full.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Free.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Lengths.free' depends on axioms: [propext, Quot.sound]
+'H28.Lengths.full' depends on axioms: [propext, Quot.sound]
+'H28.final_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Full.conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Leg.offset_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Packed.offset_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Commute.Walk.stable_sort' depends on axioms: [propext, Quot.sound]
+'H28.Finite.mask_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Leg.state_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Leg.state_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Chain.rise₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Chain.rise₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Leg.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Transfer.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Packed.representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Full.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.reduce_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.word_upper_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.target_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.mem_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.pair_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.pairs_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.tied_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.witness_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.Run.arrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.mem_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.State.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.State.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.Run.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.Run.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.Run.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.row_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.row_idle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.lift_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.Normalized.mem_team' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.Normalized.pair_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.Normalized.suture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.Cycle.free_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.Cycle.full_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.through_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.through_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.mem_halvingLines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.halvingLines_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.GeneralPosition.through_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.line_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.line_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Finite.Bytes.cmp_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Finite.Rank.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Finite.Profile.dense_take' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Finite.Profile.dense_leave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Finite.Profile.credit_skip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Finite.Profile.credit_take' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Finite.Profile.weight_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Finite.Profile.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Finite.Profile.include_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Finite.Profile.cell_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Finite.Profile.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Finite.Profile.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Finite.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Finite.Profile.P799.included' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Finite.Profile.P979.included' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Finite.Profile.P997.included' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Finite.Profile.P889.included' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Finite.Profile.P898.included' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Finite.Profile.P988.included' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Finite.Profile.Index.lookup_mem' depends on axioms: [propext, Quot.sound]
+'H28.Finite.Profile.covers_mem' depends on axioms: [propext, Quot.sound]
+'H28.Finite.Profile.Counts.census' depends on axioms: [propext, Quot.sound]
+'H28.Finite.Profile.first_rejections' depends on axioms: [propext]
+'H28.Finite.Profile.allocation_count' does not depend on any axioms
+'H28.finite_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.no_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.word_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.h28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.integer_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.unordered_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.h28_unordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.lines_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.witness_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.h28_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.h28_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.mem_affineLines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.affineLines_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.affineLines_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.affineLines_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.h28_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.Run.decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.Earlier.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.Side.first_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.Side.origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.Side.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.Cycle.scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.sorted_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.Cycle.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.Track.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.Cycle.complementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.Cycle.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.projection_of_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.Cycle.conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.Cycle.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.full_projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.normalized_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Local.normalized_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Finite.Realize.execute_sound' depends on axioms: [propext, Quot.sound]
+'H28.Finite.Realize.run_sound' depends on axioms: [propext, Quot.sound]
+'H28.Finite.Realize.attained' depends on axioms: [propext, Quot.sound]
+'H28.Finite.Realize.exact_of' depends on axioms: [propext, Quot.sound]
+'H28.Finite.Realize.oriented_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Finite.Realize.occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Finite.Realize.sizes' does not depend on any axioms
+'H28.Occupancy.width_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Occupancy.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Join.avoid_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Join.tally_rejects' depends on axioms: [propext, Quot.sound]
+'H28.Join.sum_checked' depends on axioms: [propext]
+'H28.Join.domains' does not depend on any axioms
+'H28.Join.canonical_rows' does not depend on any axioms
+'H28.Join.weight_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Join.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Join.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.Join.real_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.h28_via_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H28.halving_lines_28' depends on axioms: [propext, Classical.choice, Quot.sound]

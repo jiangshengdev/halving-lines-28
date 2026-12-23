@@ -1,0 +1,26 @@
+344eb7485a1b6c697b27b72cca1320c671953f81cca25bdac67984b5fb0830f8 finite/occupancy.csv
+Building 7 9 9
+checked externally [(19, 10)] states 187
+Building 8 8 9
+checked externally [(23, 222), (24, 16)] states 1462
+Building 8 9 8
+checked externally [(23, 222), (24, 16)] states 1422
+Building 9 7 9
+checked externally [(29, 8)] states 127
+Building 9 9 7
+checked externally [(29, 8)] states 127
+Building 9 8 8
+checked externally [(29, 176), (30, 4)] states 1292
+CSV and all oriented projections match 6 436
+J799 640 [512, 128, 0, 0]
+J889 1024 [640, 378, 6, 0]
+J889a 14208 [5792, 8399, 15, 2]
+J889b 14208 [5792, 8399, 15, 2]
+J889c 45056 [24704, 20318, 34, 0]
+total 75136 [37440, 37622, 70, 4]
+H28/Finite/P[0-9]*.lean: 6 files match byte for byte
+H28/Finite/Price/*.bin: 100 files match byte for byte
+H28/Finite/Attainment.lean: 1 files match byte for byte
+H28/Join/Tables.lean: 1 files match byte for byte
+H28/Join/J[0-9]*.lean: 5 files match byte for byte
+Verified 113 regenerated files, 21454589 bytes

@@ -1,0 +1,516 @@
+% Compile using preprint/build.sh. The diagram is derived from the integer witness.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,lmodern,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{microtype,graphicx,booktabs,array,fancyhdr,titlesec}
+\usepackage[table]{xcolor}
+\usepackage[left=23mm,right=23mm,top=24mm,bottom=23mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage[pdfencoding=auto,hidelinks]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdftitle={The maximum number of halving lines on 28 points},
+  pdfauthor={Halving Lines on 28 Points},
+  pdfsubject={AI-assisted research preprint and Lean 4 formalization, version 1, 23 December 2026. No human peer review.},
+  pdfcreator={LaTeX},pdfproducer={pdfTeX}}
+\definecolor{navy}{HTML}{122E42}
+\definecolor{teal}{HTML}{006866}
+\definecolor{soft}{HTML}{EAF3F3}
+\definecolor{slate}{HTML}{3F5662}
+\definecolor{ruleline}{HTML}{BFCED3}
+\definecolor{body}{HTML}{182A36}
+\color{body}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{teal}\footnotesize\sffamily\bfseries DISCRETE GEOMETRY}
+\fancyhead[R]{\color{slate}\footnotesize\sffamily HALVING LINES ON 28 POINTS}
+\fancyfoot[L]{\color{slate}\footnotesize\sffamily Research preprint \enspace / \enspace Version 1 \enspace / \enspace 23 December 2026}
+\fancyfoot[R]{\color{navy}\sffamily\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ruleline}\leaders\hrule height .4pt\hfill}}
+\titleformat{\section}{\Large\sffamily\bfseries\color{navy}}{\textcolor{teal}{\thesection}}{.65em}{}
+\titlespacing*{\section}{0pt}{8pt}{6pt}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{teal}}{}{0em}{}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\raggedbottom
+\newcommand{\lead}[1]{\textbf{\color{navy}#1}\enspace}
+\newcommand{\name}[1]{\texttt{\small #1}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\Guide}[1]{\par\vfill\noindent{\small\color{slate}\sffamily\textbf{Lean}\enspace #1}\par}
+\newcommand{\newpart}{\clearpage}
+\begin{document}
+
+{\fontsize{23}{27}\selectfont\sffamily\bfseries\color{navy}
+The maximum number of halving lines\\on 28 points\par}
+\vspace{3pt}
+{\sffamily\small\color{teal}Halving Lines on 28 Points\quad\textbullet\quad
+AI-assisted research preprint\quad\textbullet\quad No human peer review\par}
+\vspace{6pt}
+
+\lead{Abstract.} We prove that 28 points in general position in the real plane determine
+at most 63 halving lines, and give an integer configuration attaining this bound.
+The upper bound holds for every reduced reversal on 28 labels. Deleting three labels
+reduces a hypothetical counterexample to three arcs on 25 labels. Counting exchanges
+near the middle leaves only two triples of group sizes. A finite check then excludes
+every remaining possibility. The accompanying Lean formalization verifies the reduction
+and the certificates for this last step.
+
+\section{From lines to adjacent exchanges}
+
+For a finite set $S\subset\mathbb R^2$ with $|S|=28$ and no three points collinear,
+a \emph{halving line} has 13 points in each open half-plane. Exactly two points remain
+on the line. Thus a count of distinct lines agrees with the count of unordered endpoint
+pairs giving a $13$--$13$ split. Let $h(28)$ be the largest possible count.
+Earlier work determined the exact values through
+27 points \cite{abrego}. The alternatives 63 and 64 for 28 points were recorded
+in 2008 \cite{oeis}.
+
+\medskip
+\noindent\begin{minipage}[t]{.588\linewidth}
+\vspace{0pt}
+\lead{An integer witness.} Let $R(x,y)=(-y,x-y)$ and take
+\[
+\begin{aligned}
+B=\{&(-4,6),(-12,7),(-21,9),\\
+    &(-34,12),(-38,13),(-31,11),\\
+    &(-18,7),(-11,4),(-16,-65)\}.
+\end{aligned}
+\]
+The set $\{(0,0)\}\cup B\cup R(B)\cup R^2(B)$ has 28 distinct points.
+For each unordered pair $u,v$, count signs of the determinants
+$\det(v-u,w-u)$ over the remaining points $w$. All $3\,276$ unordered
+triples have nonzero determinant, with minimum absolute value one.
+Exactly 63 of the 378 pairs have 13 positive and 13 negative signs.
+\end{minipage}\hfill
+\begin{minipage}[t]{.36\linewidth}
+\vspace{0pt}\centering
+\includegraphics[width=.94\linewidth]{witness.pdf}\\[-1pt]
+{\footnotesize\sffamily\color{slate}The line $17x+12y+222=0$ separates 13 squares from 13 disks.}
+\end{minipage}
+
+\subsection{The upper bound as a problem about orders}
+Order the points by a rotating linear functional, starting away from ties. Over a
+half-turn each pair trades places once and the order reverses. At a tie there is no
+third point of equal value. Parallel pairs that tie simultaneously are disjoint and
+their adjacent exchanges commute. This is the allowable-sequence description of the
+plane configuration \cite{goodman}. One may equally shear to distinct horizontal
+coordinates and order the crossings by slope, breaking ties lexicographically.
+
+Call the exchange of slots $r,r+1$ an exchange at \emph{gate} $r$. In the sweep,
+the line through the exchanged pair has $r-1$ and $n-r-1$ points on its two sides.
+A reduced reversal reverses the order by adjacent exchanges, meeting each pair once.
+After omitting idle steps, it suffices to prove $H\le63$ for the number $H$ of gate 14
+exchanges in \emph{every} reduced reversal on 28 labels.
+
+{\small\color{slate}\lead{AI contributions.} OpenAI Codex helped develop the proof and Lean formalization.
+Claude and Gemini independently reviewed the computational proof. No provider endorsement is implied.\par}
+
+\Guide{See \name{H28.halving\_lines\_28}, \name{Certificate}, \name{Lower}, \name{Projection}, \name{Geometry} and \name{Affine}.}
+
+\newpart
+\section{Three deletions and the four central gates}
+
+\lead{Choosing three labels.} For $n\ge5$, let $L=\binom n2$ and $m=\lfloor n/2\rfloor$.
+Append the mirror word, replacing gate $r$ by $n-r$, and repeat with period $2L$.
+Orders $L$ steps apart are reverses. A label that visits the first slot is a
+\emph{pole}. Starting there it reaches the last slot in $L$ steps and moves
+exactly $n-1$ times, hence traverses each gate once in order. It then returns.
+
+Mark a pole's change from the left side to the right. For odd $n$, assign a pole
+in the central slot to its destination side. The reverse change occurs $L$ steps later.
+Each mark has another mark strictly between it and its antipode. Indeed the pole in
+slot one just before the marked step is different, cannot leave the left side in this
+step, and must do so before the antipode. All successive gaps are therefore $<L$.
+Choose three marks whose cyclic gaps are $\le L$. Given a mark, take the marks
+bracketing its antipode, or, if the antipode is marked, take both and any third mark.
+
+Immediately before each step, the selected poles on the left are exactly those marked
+in the next $L$ steps including this step. Neither that interval nor its complement
+can contain all three, by the gap bound. Thus one or two selected poles are on the left.
+Split a simultaneous central exchange of two selected poles into two formal changes,
+using the same label order at the antipode. Choose the order to keep the counts
+alternating between one and two. The inserted intervals are empty.
+
+\lead{Keeping three arcs.} Delete the three poles and all their exchanges.
+Write $N=n-3$. The six changes cut the period into six arcs. Keep those with one
+selected pole on the left. Number the cuts so the retained arcs run from $0$ to $1$,
+$4$ to $5$, and $2$ to $3$, in that reading order. Each end is the reverse of the
+next start, as the two cuts are antipodal. Each remaining pair meets once across
+these arcs, since exactly one of its two antipodal meetings is retained.
+Write $g_r$ for their combined gate counts. When $n$ is even, the original central
+gate on the retained arcs corresponds to gate $m-1$ of the remaining labels.
+Each deleted pole crosses the central gate once per half-period. Counting the distinct
+meetings involving them gives $H=c+g_{m-1}$ with $c\le3$.
+
+\subsection{The shallow recurrence}
+The layer of gate $r$ is $\min(r,n-r)-1$. Let $S_k$ count exchanges of layer
+at most $k$ in the original half-period and $q_k$ in the smaller word, taking negative
+indices as zero. Every half-period of the restricted word has the same counts
+$q_k$ as the three retained arcs, since reflection preserves layers. For $k\ge1$ and $2k+4\le n$,
+\[
+ S_k\ \ge\ 6k+3+q_{k-2}+g_k,\qquad g_k\ \ge\ 3k-N.                 \tag{1}
+\]
+Each pole contributes $2(k+1)$ shallow exchanges with at most three double counts
+in all. From either end a remaining gate $r\le k-1$ has at most two poles before it,
+as its original gate is at most $r+3\le m$. It is therefore shallow. On the retained
+left side the original gate corresponding to $k$ is at most $k+3\le m+1$.
+Only one pole can precede this exchange, so it too is shallow.
+These contributions are disjoint as $N\ge2k+1$. The labels staying in the first $k$ slots throughout
+an arc are disjoint across arcs by the reversed boundaries. Every other initial
+occupant must exit, proving the second inequality.
+
+Iteration at $(n,k)=(13,1),(16,3),(19,5),(22,7),(25,9)$ gives $9,30,63,110,172$
+as successive bounds. For $n=28$ the remaining 25 labels satisfy $q_9\ge172$,
+$g_{11}\ge8$ and $g_{11}+\cdots+g_{14}=300-q_9$. In one arc, consecutive gate 13
+exchanges require gate 12 or 14 between them to avoid repeating a pair.
+Thus $g_{12}+g_{14}\ge g_{13}-3$. If $H\ge64$, then $g_{13}\ge61$ and
+$2g_{13}+g_{11}\le303-q_9\le131$, forcing
+\[
+ \boxed{\,g_{13}=61,\qquad g_{11}\le9,\qquad g_{12}+g_{13}+g_{14}\ge119.\,} \tag{2}
+\]
+\Guide{See \name{Marks}, \name{Trim}, \name{Deletion}, \name{Shallow} and \name{critical\_of\_large} in \name{Deep}.}
+
+\newpart
+\section{Residents, free labels and mixed exchanges}
+
+Call a label a resident of an arc if it stays in the first 11 slots throughout that
+arc, including both endpoints. Write $X_j$ for its resident group and $f_j=|X_j|$,
+with $j$ taken cyclically modulo three. The groups are disjoint, and
+$33-\sum_j f_j\le g_{11}\le9$. There are $m=25-\sum_j f_j\in\{0,1\}$ free labels.
+Here and below $m$ denotes this new quantity.
+
+\subsection{Making the residents a fixed initial segment}
+For each arc record the gate 11 exits and entries. Omit the original exchanges below
+gate 11. Within the first 11 slots maintain three successive lists. First come the
+residents in their initial order, then the other initial occupants still awaiting
+their first exit in decreasing order of first exit time, then all present entrants in
+increasing order of most recent entry. A returning label belongs to the third list.
+
+Sort initially into this order using adjacent exchanges of inverted pairs. At gate 11,
+move the designated exiting label to slot 11 and perform the recorded exchange.
+If the label was still in the second list it was last there. Otherwise it crosses
+only later entrants. Delete it from its list and append the entrant to the third list.
+This restores the invariant. External slots never change during the preparation,
+so all larger gates can be executed verbatim. At the end sort to the required endpoint.
+
+To see that no pair is repeated, consider any maximal interval during which two labels
+are both inside. At an entry or exit the boundary label is rightmost. For two initial
+occupants the one due to leave first is already placed farther right, or both are
+residents and only the final sort can exchange them. If one entered later, they
+cross exactly when the earlier occupant leaves before the later entrant, or in the
+final sort if both stay and the endpoint requires it. In every case there is at most
+one crossing, determined by the relative orders at the two boundaries. These orders
+agree with the original word. Hence two distinct intervals cannot both force a crossing.
+
+Move the initial sort across the preceding reversed boundary and the final sort across
+the following one. This reflects every moved gate $r$ to $25-r\ge15$.
+The two blocks transferred across the same boundary act at opposite ends and commute.
+This fixes the residents on their arc, preserves every pair count and leaves gates
+11 through 14 intact. The construction also permits an arc of length zero.
+
+\subsection{What a mixed exchange can contribute}
+On arc $j$, remove its fixed initial segment. Put $U=X_{j+1}$ and $V=X_{j-1}$.
+The remainder starts with $U$ and any free label interleaved, then $V$.
+It ends with $V$ and any free label interleaved, then $U$. Since pairs cannot
+recross, $U$ moves only rightward across outsiders and $V$ only leftward.
+Call an event involving two different groups or a free label \emph{mixed}.
+The \emph{band} consists of gates 12, 13 and 14. Put $d=13-f_j$.
+
+When $m=0$, the number of mixed events in the band is $3d$. Indeed the count of
+$U$ in each active prefix of length $d-1,d,d+1$ drops from that length to zero.
+Summing gives 42 mixed band events, 14 of them at gate 13. Similarly there are
+eight mixed gate 11 events, leaving at most one internal gate 11 event.
+
+When $m=1$, the nine required exits at gate 11 use the entire budget. Each initial
+nonresident leaves exactly once and each entrant stays. The $U$ labels are absent
+from the first 11 slots at the end and $V$ starts outside them. Every gate 11 event
+is mixed, since an exit comes from $U$ or the free label and an entry comes from
+$V$ or the free label. We bound the remaining mixed events on the next page.
+
+\Guide{The normalization is proved in \name{Local}. The original arcs also satisfy the direction
+constraints by \name{Chain.right} and \name{Chain.left}, without moving any events.}
+
+\newpart
+\section{An analytic bound for one group}
+
+\lead{The free label.} Suppose $m=1$. Let $x$ be the initial number of $U$ labels
+before the free label on one arc and $z$ the final number of $V$ labels before it.
+The former count never increases and the latter never decreases. Since the free label
+is a nonresident, $x+z\ge d-2$. Write $u_+=\max(u,0)$. Each of $U,V$ has at
+least $d$ members, as their total is $d+11$. In the active prefix of length
+$r=d-1,d,d+1$, the $U$ count drops from $r-[x<r]$ to zero. Thus the number
+of mixed band events involving $U$ is $3d-\min(3,\pos{d+1-x})$.
+
+Every other mixed band event moves the free label right past a $V$ label.
+Before the first such event at least $\pos{d-2-x}$ members of $V$ precede it.
+After the last at most $\min(z,d+1)$ do. The difference is nonnegative even if there
+are no such events. Adding these two bounds gives, on this arc, at most
+\[
+                  2d-1+\min(x,d+1)+\min(z,d+1)                           \tag{3}
+\]
+mixed band events. The constant terms sum to 27. The two minima are charged
+to the corresponding groups on their outward sides.
+
+\subsection{Two sides of a group}
+Read the two arcs on which a group of size $k$ is active in the directions
+in which it moves rightward across outsiders. For $X_j$ the first side is arc $j-1$ read forward,
+the second is arc $j+1$ read backward. Their fixed initial segments have lengths
+$a=f_{j-1}$ and $b=f_{j+1}$. These two sides have opposite initial group orders by the
+reversed boundary. Their final group orders coincide since the group is fixed
+on the third arc. Let $e,f$ count the group's internal gate 11 events respectively.
+Define
+\[
+ \begin{gathered}
+ T=\max(3+e,14-m-b),\qquad S=\max(3+f,14-m-a),\\
+ C=\binom{k}{2}-\binom{(k-T)_+}{2}-\binom{(k-S)_+}{2}.
+ \end{gathered}\tag{4}
+\]
+We claim that the group's internal band count, plus its two charges in (3)
+if $m=1$, is at most $C+mk$.
+
+\lead{Proof.} Assign each pair to its side of exchange, written $(u,v)$ in that
+side's initial order. Denote the first and second sets of ordered pairs by $M,N$.
+For a set $D$ let $r_D(u)$ and $c_D(v)$ count occurrences as first and second entry.
+If $j(v)$ is the number of group members before $v$ initially on the first side,
+then $c_M(v)+r_N(v)=j(v)$. Write $F\subseteq M$ for the first side's band events.
+
+For a fixed $u$, just before its last event in $F$ all its earlier partners are
+to its left. At most two are in slots 12 and 13. Every partner now in the first 11
+must have returned past gate 11 with a member of its own group, since the group
+moves rightward across outsiders. Counting the last partner gives $r_F(u)\le3+e$.
+
+At the first event in $F$ with second entry $v$, all its partners in this column
+and the $r_N(v)$ earlier labels assigned to the opposite side are still ahead of $v$.
+At most $14-a$ group members precede it. If a free label also precedes it, the bound
+drops by one. Hence
+\[
+                  c_F(v)+\min(S,r_N(v))\ \le\ S+\epsilon_v,             \tag{5}
+\]
+where $\epsilon_v=0$ unless $m=1$ and $14-a\le j(v)<x$ on this side.
+Indeed an excess requires $j(v)\ge14-a$ and $v$ still ahead of the free label,
+so $v$ started ahead of it. The excess is at most one. Take $\epsilon_v=1$
+in that exceptional range. A column with no event satisfies (5) immediately.
+
+\Guide{The per-arc bound is \name{Free.mixed}. See \name{Partners}, \name{Assignment} and \name{Ordinal}
+for the two directional bounds.}
+
+\newpart
+\section{The two surviving triples of lengths}
+
+\lead{Completing the one-group bound.} Reserve the pairs of $M\setminus F$ in columns
+with $j(v)>S$, and call the resulting set $D$. At most $(k-S-1)_+$ columns qualify.
+Thus $r_F(u)+r_D(u)\le3+e+(k-S-1)_+\le T$, using $k+a+b=25-m$ and
+$e\le1-m$. These pairs also belong to $M$, so
+\[
+ |F|+|D|+\sum_u\pos{r_M(u)-T}\le |M|.
+\]
+In the high columns, (5) and the identity for $j(v)$ give
+$\pos{j(v)-S}\le c_D(v)+\pos{r_N(v)-S}+\epsilon_v$. In the other columns
+the left side vanishes. The $j(v)$ range from zero to $k-1$. Summing and
+eliminating $|D|$ gives
+\[
+ |F|+\sum_u\pos{r_M(u)-T}+\binom{(k-S)_+}{2}
+ \le |M|+\sum_v\pos{r_N(v)-S}+\sum_v\epsilon_v .
+\]
+Add the opposite-side inequality with $S,T$ and $M,N$ interchanged.
+The row excesses cancel. For $m=0$ the result is $C$. For $m=1$ the first
+side's total exception is at most $\pos{x-(14-a)}$. Adding its charge
+$\min(x,14-a)$ costs at most $x$. The corresponding count on the opposite
+side is $k-x$ by the reversed boundary, giving $C+k$ as claimed. \hfill$\square$
+
+\subsection{The remaining arithmetic}
+Sum (4) over the three cyclic choices of group, adding $mk$ each time.
+For $m=1$ this sum must reach $119-27=92$. For $m=0$ it must reach
+$119-42=77$. The following maxima follow by substitution. To reproduce them,
+take sorted positive triples with sum $25-m$ and largest entry at most 11.
+For $m=1$ set every $e,f$ to zero. For $m=0$ allow either all zero or a single
+one among the six entries. Rotation and reversal permit sorting.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textbf{One free label}\quad Required sum at least 92}\\
+\midrule
+Sizes & $(2,11,11)$ & $(3,10,11)$ & $(4,9,11)$ & $(4,10,10)$ & $(5,8,11)$ & $(5,9,10)$\\
+Bound & 79 & 78 & 84 & 78 & 88 & 83\\
+Sizes & $(6,7,11)$ & $(6,8,10)$ & $(6,9,9)$ & $(7,7,10)$ & $(7,8,9)$ & $(8,8,8)$\\
+Bound & 90 & 86 & 87 & 87 & 89 & 90\\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{No free label}\quad Required sum at least 77}\\
+\midrule
+Sizes & $(3,11,11)$ & $(4,10,11)$ & $(5,9,11)$ & $(5,10,10)$ & $(6,8,11)$ & \\
+Bound & 64 & 70 & 74 & 70 & 76 & \\
+Sizes & $(6,9,10)$ & $(7,7,11)$ & $(7,8,10)$ & $(7,9,9)$ & $(8,8,9)$ & \\
+Bound & 74 & 76 & 76 & \textbf{77} & \textbf{78} & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Projecting a group to its two sides}
+Only $(7,9,9)$ and $(8,8,9)$ remain. Number the members of one group in their
+initial order on the first side. Retain only their internal exchanges, following the
+first side and then the second side in reverse. This gives an increasing-to-decreasing
+word in which each step swaps adjacent labels in increasing order. Each pair
+occurs exactly once. In either outward reading, a local exchange at gate $i$ with
+$q$ active outsiders in front has physical gate $g=a+i+q$ or $b+i+q$.
+
+\Guide{See \name{Rows.bound}, \name{Lengths.free}, \name{Lengths.full}, \name{final\_lengths} and \name{Finite.Model}.}
+
+\newpart
+\section{Columns, occupied cells and finite certificates}
+
+In an outward reading, the number of active outsiders before any fixed local
+slot is nondecreasing. Thus two exchanges in decreasing order of $q$ cannot
+share a local slot. Their local gates differ by at least two and the adjacent
+transpositions commute. Stable sorting by $q$ therefore preserves the local
+labels, gate and recorded physical gate of each exchange. The resulting word
+uses columns
+\[
+ 0,\ldots,25-a-k\qquad\text{and then}\qquad25-b-k,\ldots,0
+\]
+on the first and second sides respectively. Columns may be empty, and any
+number of increasing adjacent swaps may be taken in a column. We allow every
+local gate $1\le i<k$, dropping the previous restrictions at small gates. This enlarges the family and preserves every actual projection.
+
+\subsection{Which records can coexist?}
+Consider arc $j$ and gate $g\in\{12,13,14\}$. Write $r=g-f_j$.
+An internal $U$ event at local gate $i$ occupies cell $i$. An internal $V$
+event at local gate $\ell$ occupies cell $r-\ell$. These two events cannot
+occupy the same cell. In fact if $i+\ell=r$, the numbers of $U$ labels in
+the active prefixes of lengths $r-1$ and $r+1$ are respectively $(i-1,i+1)$
+at the $U$ event and $(i,i)$ at the $V$ event. Both counts are nonincreasing
+in forward time. Neither order is possible.
+
+For a group let $h$ count its internal gate 13 events and $R$ the number of its
+columns with at least one such event, counting the two sides separately.
+Use the score $W=2h-R$. At gate 13, column and local gate determine one another
+on each side. Cells on arc $j$ range from zero to $13-f_j$ and the two groups
+cannot share them. Consequently $\sum R\le\sum_j(14-f_j)=17$.
+There are $61-14=47$ internal gate 13 events, so
+\[
+                    \sum W\ge77,\qquad \sum(W+R)=94.                   \tag{6}
+\]
+
+\subsection{Why the finite search covers all paths}
+A state is a column, a permutation and a bit recording whether gate 13 has been
+used in this column. Advancing a column resets the bit and costs nothing.
+Within a column any increasing adjacent swap is a successor. A gate 13 swap scores
+one if the bit was clear and two otherwise, then sets the bit. Other swaps score
+zero and leave the bit unchanged. The order by column and then by lexicographic
+permutation increases strictly, so this is an acyclic recurrence.
+
+For each state $s$, a certificate supplies a nonnegative upper bound $P(s)$ on
+the score still available. The checker proves $P(s)\ge w+P(s')$ for each legal
+step of score $w$ and the corresponding inequality for advancing a column.
+The table of retained prefixes uses an accumulated score $u$ and a mask of
+occupied local gates, separately for each side and each band gate. On taking a
+step, add the score and insert the new occupancy bit if applicable.
+
+For threshold $t$, the checked invariant says that either $u+P(s)<t$ or the
+prefix record occurs in the table. The first alternative persists by the
+inequalities. For the second, every successor that can still reach $t$ must be
+represented. The initial state is checked explicitly. This proves coverage even for
+nonoptimal intermediate prefixes. Separate witness paths establish attainability
+of each retained terminal record in the projection model. They need not arise from
+a real point set.
+
+For reproduction, encode each permutation by its lexicographic rank. Store the
+potential for each of the two bit values as a byte array indexed by rank. For each
+record store six sets of local gates, one per side and band gate. There are at most
+eight local gates, so six bytes suffice. Repeating a gate in a column can increase
+the score, but does not insert a second copy in a set.
+
+\Guide{See \name{Profiles}, \name{Cells} and the \name{Finite} modules \name{Weight}, \name{Dense},
+\name{Sparse}, \name{Realize} and \name{Occupancy}.}
+
+\newpart
+\section{The final exclusion}
+
+The maximum scores in the three groups are $19,29,29$ for $(7,9,9)$
+and $24,24,30$ for $(8,8,9)$. By (6) the first case requires three maxima.
+The second allows a loss of at most one in total. The two sides can be interchanged
+by reversing the word and complementing the labels. The formalization checks both
+orientations and their correspondence. The nine oriented score bands reduce to the
+following six, giving 436 distinct records within their respective bands.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrr@{\qquad\qquad}lrr@{}}
+\toprule
+$(k,a,b)$ & $W$ & Records & $(k,a,b)$ & $W$ & Records\\
+\midrule
+$(7,9,9)$ &19 &10 & $(8,8,9)$ &23 &222\\
+$(9,7,9)$ &29 &8  & $(9,8,8)$ &30 &4\\
+$(8,8,9)$ &24 &16 & $(9,8,8)$ &29 &176\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Form the Cartesian products in cyclic group order. The first side of $X_j$
+meets the second side of $X_{j+1}$ on the arc with resident group $X_{j-1}$.
+For each triple first test the equality in (6). Then check for a common cell on
+each arc in gate order $13,12,14$. Count only the first failure per triple.
+The loss vector is in the order of the three displayed group sizes.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Sizes & Loss & Triples & Equality & Gate 13 & Gate 12 & Gate 14\\
+\midrule
+$(7,9,9)$ & $(0,0,0)$ & 640 & 512 & 128 & 0 & 0\\
+$(8,8,9)$ & $(0,0,0)$ & 1\,024 & 640 & 378 & 6 & 0\\
+$(8,8,9)$ & $(0,0,1)$ & 45\,056 & 24\,704 & 20\,318 & 34 & 0\\
+$(8,8,9)$ & $(0,1,0)$ & 14\,208 & 5\,792 & 8\,399 & 15 & 2\\
+$(8,8,9)$ & $(1,0,0)$ & 14\,208 & 5\,792 & 8\,399 & 15 & 2\\
+\midrule
+\rowcolor{soft}\textbf{Total} &&\textbf{75\,136}&\textbf{37\,440}&\textbf{37\,622}&\textbf{70}&\textbf{4}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Conclusion.} Every triple fails a necessary condition. Thus $H\ge64$
+is impossible for a reduced reversal on 28 labels. The real-plane sweep gives the
+upper bound, and the integer configuration in Section 1 attains it. Hence
+$\boxed{h(28)=63}$. \hfill$\square$
+
+\subsection{Formal verification and its scope}
+The Lean theorem \name{H28.halving\_lines\_28} quantifies over finite sets of
+real points and counts distinct affine zero sets with nonzero normal vector.
+Its \name{IsGreatest} conclusion includes both attainment and the upper bound.
+The two certificate checks share the sweep, deletion, group-size bounds and
+single-group coverage lemmas. One uses the original arcs. The other uses the
+normalized prefixes of Section 3 and a different product test. Lean proves the
+required properties of the numerals in the binary tables. Run \name{./verify.sh}
+to rebuild the proofs and replay them in an empty environment. Replay is a
+separate run of the same Lean kernel implementation. The exposition and any
+question of priority remain open to independent review.
+
+\vspace{2pt}
+\begingroup
+\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{3}
+\setlength{\itemsep}{2pt}
+\bibitem{abrego} B.\,M. \'Abrego, S. Fern\'andez-Merchant, J. Lea\~nos and G. Salazar.
+The maximum number of halving lines and the rectilinear crossing number of $K_n$ for
+$n\le27$. \emph{Electronic Notes in Discrete Mathematics} 30 (2008), 261--266.
+\href{https://doi.org/10.1016/j.endm.2008.01.045}{doi:10.1016/j.endm.2008.01.045}.
+\bibitem{oeis} OEIS Foundation. Maximal number of halving lines for $2n$ points in plane.
+\href{https://oeis.org/A076523}{A076523}, comment by B.\,M. \'Abrego, 5 May 2008.
+\bibitem{goodman} J.\,E. Goodman and R. Pollack. On the combinatorial classification of
+nondegenerate configurations in the plane. \emph{Journal of Combinatorial Theory,
+Series A} 29 (1980), 220--235.
+\end{thebibliography}
+\endgroup
+\end{document}

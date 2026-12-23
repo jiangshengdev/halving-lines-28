@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the AI-assisted research preprint and Lean 4 formalization using the project name. Include the commit hash or the SHA-256 digest of SHA256SUMS to identify the snapshot."
+title: "The maximum number of halving lines on 28 points"
+authors:
+  - name: "Halving Lines on 28 Points"
+version: "1"
+date-released: '2026-12-23'
+repository-code: "https://github.com/jiangshengdev/halving-lines-28"
+abstract: "The maximum number of distinct lines that divide 28 real planar points in general position into two open half-planes of 13 points each is 63. The accompanying Lean 4 proof verifies attainment, the universal upper bound and the finite exclusion. The AI-assisted research preprint and formalization are publicly available. The preprint has not undergone human peer review."
+keywords:
+  - discrete geometry
+  - halving lines
+  - allowable sequences
+  - Lean 4
+  - formal verification
