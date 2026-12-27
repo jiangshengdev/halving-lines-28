@@ -50,7 +50,10 @@ jobs:
           lean --version
           lake --version
           cd "$RUNNER_TEMP/h28-proof"
-          ./verify.sh
+          # Mathlib's pinned `says` tactic selects an elaboration path based on
+          # the presence of CI. Reproduce the original receipt environment;
+          # keep source checks and empty-environment kernel replay unchanged.
+          env -u CI ./verify.sh
 
       - name: Report runner resources
         if: always()
