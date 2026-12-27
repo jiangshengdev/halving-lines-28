@@ -1,0 +1,95 @@
+version: "v0.4"
+project:
+  name: The maximum number of halving lines on 28 points
+  description: >-
+    Among sets of 28 points in the real plane with no three collinear, the
+    maximum number of distinct lines with 13 points in each open half-plane
+    is 63. The proof constructs an integer configuration attaining 63.
+    For the upper bound a rotating projection gives adjacent exchanges in
+    a permutation. A deletion argument and bounds on the three resulting
+    groups leave two triples of sizes. Lean checks finite certificates
+    covering the remaining possibilities.
+  authors: ["Jiang Sheng"]
+  responsible_maintainers: ["Jiang Sheng"]
+  license: MIT
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10", "05D99"]
+sources:
+  - title: The maximum number of halving lines on 28 points
+    authors: ["Jiang Sheng"]
+    id: "https://hexagonmath.org/2612.09142v1"
+    type: preprint
+    license: CC-BY-4.0
+    relationship: formalizes
+    note: "Version 1. AI-assisted research without independent human verification or peer review."
+  - title: Halving Lines on 28 Points, Lean 4.19.0 development
+    id: "https://github.com/jiangshengdev/halving-lines-28/tree/4fa7f19ef01f54652182fbde4fc8e8e482bf5dfb"
+    type: formalization
+    relationship: adapts
+    note: >-
+      The original release used collective project attribution. The full
+      proof is ported here to Lean 4.37.0. The earlier verification ran on a branch
+      adding only a CI workflow,
+      commit 2018fe60726fe1eb0676f0513822b23e86495f3d.
+      https://github.com/jiangshengdev/halving-lines-28/actions/runs/52104246458
+related_formalizations:
+  - id: "https://github.com/jiangshengdev/halving-lines-28/tree/4fa7f19ef01f54652182fbde4fc8e8e482bf5dfb"
+    relationship: adapts
+    note: The statement and integer witness are unchanged.
+status:
+  scope: >-
+    The main sharp maximum, including both attainment and the universal upper
+    bound. No assumptions on the convex hull, slopes or computed tables.
+    The historical discussion and prose of the paper are outside the proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI Codex"]
+      framework: Codex
+      tool_setup: >-
+        AI agents developed most of the mathematical proof and contributed
+        Lean code, certificate
+        generators, tests and preprint text. Codex also carried out the
+        module migration and prepared the Challenge and Solution.
+      prompting_notes: >-
+        A human selected the problem, directed the research and requested
+        reproducible formal verification. Exact original model builds
+        and total compute costs were not independently established.
+    - method: other
+      models: ["Claude", "Gemini"]
+      framework: "AI review"
+      tool_setup: >-
+        Computational proof review of the reduction and finite computation
+        as described in the original public contributions record. Exact
+        versions are unverified.
+  spend_usd: "not tracked"
+  notes: "The AI contribution was substantive throughout the research and formalization."
+fidelity:
+  divergences: >-
+    No known change in the mathematical claim. The Challenge spells out the
+    full set of distinct affine lines as sets of real points. The deliberate
+    Challenge hole is excluded from the proof-development counts.
+review:
+  status: agent-reviewed
+  reviewers: ["Claude", "Gemini"]
+  notes: >-
+    Their review concerned the original computational argument. No independent
+    human verification or peer review is claimed. As disclosed in the
+    preprint, the human submitter cannot independently check the complete
+    proof and relies on Lean kernel verification and AI review. The local check of the port
+    includes replay from an empty environment using Lean's own kernel,
+    Comparator, con-ron and NanoDa. The tests also reject a changed
+    bound, an unproved solution and a corrupted table.
+alignment:
+  namespace: "PalomarH28"
+  statements:
+    - source: "Main theorem of Hexagon 2612.09142v1"
+      lean: "PalomarH28.maximum"
+      module: "Solution"
+      status: proved
+      note: "The proof applies H28.halving_lines_28 from H28.Plane to the identical type."
+acknowledgements: "Lean, Mathlib and their contributors."

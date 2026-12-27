@@ -2,12 +2,17 @@
 
 ## Research and authorship
 
-A human researcher chose the problem, directed the work and requested a formal proof and reproducible checks. The preprint and software use the collective project name **Halving Lines on 28 Points**. No individual author is listed.
+Jiang Sheng directed the research and is responsible for the H28
+formalization. The original repository used the collective project name
+**Halving Lines on 28 Points**. The [published preprint](https://hexagonmath.org/2612.09142v1)
+identifies Jiang Sheng and discloses that the human submitter cannot
+independently verify the entire argument. The formalization relies on
+Lean kernel verification and AI review.
 
-- **OpenAI Codex** helped develop the mathematical proof, write the Lean formalization and certificate generators, run reproducibility checks, and prepare the English preprint.
+- **OpenAI Codex** developed most of the mathematical argument and Lean formalization, wrote certificate generators, ran reproducibility checks and helped prepare the English preprint. Codex also ported the Lean development and prepared the Palomar comparison files.
 - **Claude and Gemini** independently reviewed the computational proof. Their reviews concerned the mathematical reduction and finite computation.
 
-The preprint has not undergone human peer review. Naming the AI systems implies no endorsement by their providers. The manuscript cites earlier work on allowable sequences and halving lines and makes no claim of priority.
+Specific AI model builds were not independently verified. The preprint has not undergone human peer review. Naming the AI systems implies no endorsement by their providers. The manuscript cites earlier work on allowable sequences and halving lines and makes no claim of priority.
 
 The [kernel audit](audit/README.md) replays the formal proofs in a separate run using the same Lean kernel implementation. The two certificate checks share the early reductions and the coverage lemmas for each group. They use different arc representations and final product tests.
 
@@ -27,4 +32,16 @@ For a mathematical correction, identify the section, the statement in question a
 
 ## Reuse
 
-The preprint, code and certificates are publicly available. The project has not selected a distribution license. This release grants no new license. Lean, Mathlib and the other dependencies are fetched from their upstream repositories and retain their respective licenses.
+The [MIT License](LICENSE) covers the H28 Lean formalization, verification
+and generation code, and computational certificates in this branch to the
+extent Jiang Sheng holds the rights to license them. The paper remains
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The MIT grant does not cover the preprint materials in `preprint/` or
+change the licences of third-party works.
+
+The Lean toolchain and external packages are obtained separately. Their
+upstream notices and terms remain in effect. The pinned Mathlib, Batteries,
+Aesop, Qq, ProofWidgets, LeanSearchClient, plausible and importGraph packages
+carry Apache-2.0 licences. The pinned Cli package carries its own MIT licence
+and copyright notice. See the [manifest](lean/lake-manifest.json) for their
+source repositories and exact revisions.

@@ -1,12 +1,12 @@
 # The maximum number of halving lines on 28 points
 
-**Palomar preparation branch** · Lean 4.37.0
+**Palomar candidate** · Lean 4.37.0
 
 **h(28) = 63.** Given 28 points in the real plane with no three collinear, at most 63 distinct lines have 13 points in each open half-plane. The [integer configuration](lean/H28/Certificate.lean) attains this bound.
 
 [Read the preprint](preprint/halving-lines.pdf) · [View its source](preprint/halving-lines.tex) · [Inspect the exact theorem](lean/H28/Plane.lean) · [Review the kernel audit](audit/README.md)
 
-This **AI-assisted research preprint** and its Lean 4 formalization are publicly available. OpenAI Codex helped develop the proof and formalization. Claude and Gemini independently reviewed the computational proof. The preprint has not undergone human peer review. See [contributions, citation and reuse](CONTRIBUTIONS.md) for the scope of these checks and the project’s attribution policy.
+This **AI-assisted research preprint** and its Lean 4 formalization are publicly available. OpenAI Codex developed most of the proof and formalization under Jiang Sheng’s direction. The human submitter has not independently verified the full proof. Claude and Gemini independently reviewed the computational proof. The preprint has not undergone human peer review. See [contributions, citation and reuse](CONTRIBUTIONS.md) for the scope of these checks and the project’s attribution policy.
 
 ## What changed in this branch
 
@@ -74,4 +74,4 @@ PASS  Clean build, theorem statements, axioms, proof routes and replay all match
 | `python3 -I -B -S lean/tools/check_regeneration.py` | All 113 generated proof and certificate files agree byte for byte |
 | `./preprint/build.sh --check` | The rebuilt PDF is identical in the [documented typesetting environment](preprint/README.md) |
 
-The [verification notes](audit/README.md) explain the trust boundary, all 201 theorem roots and the 75,136 finite cases. The [citation file](CITATION.cff) uses project-level attribution. This release grants no new license.
+The [verification notes](audit/README.md) explain the trust boundary, all 201 theorem roots and the 75,136 finite cases. The [citation file](CITATION.cff) uses project-level attribution. The [MIT License](LICENSE) applies to the H28 formalization code and certificates as detailed in [Reuse](CONTRIBUTIONS.md#reuse). The paper remains under CC BY 4.0.
