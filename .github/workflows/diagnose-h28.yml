@@ -1,0 +1,100 @@
+name: H28 replay dependency diagnostic
+
+on:
+  push:
+    branches: ["ci/h28-replay-diagnostic"]
+    paths: [".github/workflows/diagnose-h28.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare-dependency-closure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      PROOF_COMMIT: "4fa7f19ef01f54652182fbde4fc8e8e482bf5dfb"
+      LEAN_SHA256: "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe"
+    steps:
+      - name: Fetch exact published proof snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/h28-proof"
+          git -C "$RUNNER_TEMP/h28-proof" remote add origin https://github.com/jiangshengdev/halving-lines-28.git
+          git -C "$RUNNER_TEMP/h28-proof" fetch --no-tags --depth=1 origin "$PROOF_COMMIT"
+          git -C "$RUNNER_TEMP/h28-proof" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/h28-proof" rev-parse HEAD)" = "$PROOF_COMMIT"
+          git -C "$RUNNER_TEMP/h28-proof" show --no-patch --format=fuller HEAD
+          uname -a
+          df -h "$RUNNER_TEMP"
+          free -h
+
+      - name: Install exact Lean 4.19.0 release
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.19.0-linux.tar.zst"
+          curl --fail --silent --show-error --location --retry 2 --proto '=https' \
+            https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst \
+            --output "$archive"
+          echo "$LEAN_SHA256  $archive" | sha256sum --check --strict
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+
+      - name: Run original strict verifier and log dependency names separately
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/h28-proof"
+          sha256sum --check --strict --quiet SHA256SUMS
+          echo "Release file hashes match."
+          python3 -I -B -S - <<'PY'
+          import hashlib
+          import importlib.util
+          import pathlib
+          import re
+
+          path = pathlib.Path("lean/tools/verify.py").resolve()
+          spec = importlib.util.spec_from_file_location("published_verifier", path)
+          verifier = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(verifier)
+          original_audit = verifier.audit
+
+          def diagnostic_audit(work):
+              receipts = original_audit(work)
+              roots = re.findall(r"^#print axioms (\S+)\s*$", (work / "Audit.lean").read_text(), flags=re.MULTILINE)
+              source = (work / "Replay.lean").read_text()
+              marker = '  IO.println s!"Kernel replay from an empty environment, {constants.size} declarations"'
+              assert source.count(marker) == 1
+              instrumentation = r'''
+            for (depName, _) in constants do
+              let some depIdx := source.getModuleIdxFor? depName
+                | throw <| IO.userError s!"missing source module for {depName}"
+              IO.println s!"H28_CLOSURE|{depName}|{source.header.moduleNames[depIdx.toNat]!}"
+          '''
+              # A separate temporary diagnostic module; published proof and replay remain unchanged.
+              (work / "DumpClosure.lean").write_text(source.replace(marker, marker + instrumentation))
+              output = verifier.inspect(work, "--run", "DumpClosure.lean", verifier.MODULE, *roots)
+              names = sorted(line for line in output.splitlines() if line.startswith("H28_CLOSURE|"))
+              count = re.search(r"Kernel replay from an empty environment, (\d+) declarations", output)
+              assert count is not None and len(names) == len(set(names)) == int(count.group(1))
+              assert count.group(0) == receipts["replay.txt"].splitlines()[0]
+              serialized = "".join(name + "\n" for name in names)
+              print("DIAGNOSTIC closure count", len(names), "SHA256", hashlib.sha256(serialized.encode()).hexdigest(), flush=True)
+              print(serialized, end="", flush=True)
+              # The unmodified verifier still compares the original receipts and exits nonzero on mismatch.
+              return receipts
+
+          verifier.audit = diagnostic_audit
+          verifier.main()
+          PY
+
+      - name: Report runner resources
+        if: always()
+        shell: bash
+        run: |
+          df -h "$RUNNER_TEMP"
+          free -h
