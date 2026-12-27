@@ -1,4 +1,8 @@
-import H28.Local.Plan
+module
+
+public import H28.Local.Plan
+
+@[expose] public section
 
 /-!
 The directed log is ordered in time. Erasing smaller gates does not erase

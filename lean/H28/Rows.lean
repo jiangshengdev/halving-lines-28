@@ -1,4 +1,8 @@
-import H28.Prefix
+module
+
+public import H28.Prefix
+
+@[expose] public section
 
 /-!
 One side of the three-gate bound. A pair of labels determines a cell, so
@@ -55,7 +59,7 @@ private theorem split_count {β : Type} [DecidableEq β] {M H : Finset β} (h : 
     (H.filter p).card + ((M.filter fun z => z ∉ H).filter p).card = (M.filter p).card := by
   have e : M.filter (fun z => z ∈ H) = H :=
     filter_mem_eq_inter.trans (inter_eq_right.mpr h)
-  have c := filter_card_add_filter_neg_card_eq_card (s := M.filter p) (fun z => z ∈ H)
+  have c := card_filter_add_card_filter_not (s := M.filter p) (fun z => z ∈ H)
   rw [filter_comm p,filter_comm p,e] at c
   exact c
 

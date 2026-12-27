@@ -1,4 +1,8 @@
-import H28.Local.NormalizedLeg
+module
+
+public import H28.Local.NormalizedLeg
+
+@[expose] public section
 
 /-! At a seam the two independent 11-slot sorts can exchange their order:
 the other sort occupies the last 11 slots. The three middle slots stay
@@ -70,7 +74,7 @@ theorem suture (size : s.card = 25) (h : Seam A B) :
   · have len : d.length = 3 := by rw [r,length_append] at al;omega
     have gap' : X.gap = d := by
       unfold gap
-      rw [l,← len,take_left]
+      rw [l,← len,take_append_length]
     exact ⟨gap' ▸ r.symm,gap' ▸ l.symm⟩
   · rw [r,length_append] at qk
     omega

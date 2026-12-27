@@ -1,4 +1,8 @@
-import H28.Leg
+module
+
+public import H28.Leg
+
+@[expose] public section
 
 namespace H28
 open Finset

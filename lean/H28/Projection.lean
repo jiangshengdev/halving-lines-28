@@ -1,6 +1,10 @@
-import H28.Statement
-import H28.Schedule
-import Mathlib.Tactic.Convert
+module
+
+public import H28.Statement
+public import H28.Schedule
+public import Mathlib.Tactic.Convert
+
+@[expose] public section
 
 /-!
 Project by (x,y) ↦ x + t y, retaining y as the other coordinate. The shear
@@ -20,7 +24,7 @@ def absc (t : ℝ) (x : Point) : ℝ := x.1 + t*x.2
 
 private theorem real_above (s : Finset ℝ) : ∃ t : ℝ, ∀ x ∈ s, x < t := by
   induction s using Finset.induction_on with
-  | empty => exact ⟨0, fun x hx => (not_mem_empty x hx).elim⟩
+  | empty => exact ⟨0, fun x hx => (notMem_empty x hx).elim⟩
   | @insert a s ha ih =>
     obtain ⟨b,hb⟩ := ih
     refine ⟨max (a+1) b, ?_⟩

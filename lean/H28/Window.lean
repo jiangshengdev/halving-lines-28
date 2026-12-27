@@ -1,4 +1,8 @@
-import H28.Events
+module
+
+public import H28.Events
+
+@[expose] public section
 
 /-!
 Arc bookkeeping for a selected half-period. Using half-open sums keeps the

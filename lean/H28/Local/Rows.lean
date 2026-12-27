@@ -1,4 +1,8 @@
-import H28.Local.Column
+module
+
+public import H28.Local.Column
+
+@[expose] public section
 
 /-! Passing from explicit rows to the functional states used by the
 stable sort, and back. A projection starts in the order of its first seam. -/
@@ -75,14 +79,14 @@ theorem Pre.idx (p : Pre l x y) (nd : l.Nodup) : l.idxOf x < l.idxOf y := by
   have ord : l.Pairwise (fun a b => l.idxOf a < l.idxOf b) := by
     apply pairwise_iff_getElem.mpr
     intro i j hi hj lt
-    rwa [idxOf_getElem nd,idxOf_getElem nd]
+    rwa [Nodup.idxOf_getElem nd,Nodup.idxOf_getElem nd]
   exact pairwise_iff_forall_sublist.mp ord p
 
 theorem idx_start (n : l.Nodup) :
     l.map (fun x => l.idxOf x) = List.range l.length := by
   apply ext_getElem (by simp)
   intro i hi hj
-  rw [getElem_map,getElem_range,idxOf_getElem n]
+  rw [getElem_map,getElem_range,Nodup.idxOf_getElem n]
 
 theorem Move.exchange (m : e.inner U) (rise : lab e.x < lab e.y) :
     Asc ((restrict U e.src).map lab) (e.index U) ((restrict U e.dst).map lab) := by

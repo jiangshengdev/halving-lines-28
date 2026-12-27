@@ -1,4 +1,8 @@
-import H28.Marks
+module
+
+public import H28.Marks
+
+@[expose] public section
 
 /-! An order changes by at most one inversion in each tick. Keeping silent ticks
 when restricting to a subset avoids any need to renumber times after deletion. -/

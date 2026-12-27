@@ -1,5 +1,9 @@
-import H28.Join.Bridge
-import H28.Local.Reduction
+module
+
+public import H28.Join.Bridge
+public import H28.Local.Reduction
+
+@[expose] public section
 
 /-! A cross-check of the main proof. Normalize and splice the three
 physical arcs, keep the actual column numbers, and reject the Cartesian

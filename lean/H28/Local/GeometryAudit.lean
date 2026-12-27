@@ -1,5 +1,9 @@
-import H28.Geometry
-import H28.Lower
+module
+
+public import H28.Geometry
+public import H28.Lower
+
+@[expose] public section
 
 /-! Independent interface checks. These are consequences of the definitions
 used by the lead's geometry modules and are not assumptions in the upper bound. -/

@@ -1,5 +1,9 @@
-import Lean.Replay
-import Lean.Util.Path
+module
+
+public import Lean.Replay
+public import Lean.Util.Path
+
+@[expose] public section
 
 /-! An audit of proof structure. This program reads declarations but
 neither creates a theorem nor replaces the independent kernel replay. -/

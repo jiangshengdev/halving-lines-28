@@ -1,4 +1,8 @@
-import H28.Encoding
+module
+
+public import H28.Encoding
+
+@[expose] public section
 
 /-!
 The bridge from arbitrary real sweeps to the finite worker's exact language.

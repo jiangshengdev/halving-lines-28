@@ -1,4 +1,8 @@
-import H28.Finite.Totals
+module
+
+public import H28.Finite.Totals
+
+@[expose] public section
 
 /-!
 The two remaining length triples need no assumptions about optimality or

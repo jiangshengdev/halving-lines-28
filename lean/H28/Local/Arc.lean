@@ -1,4 +1,8 @@
-import H28.Local.Splice
+module
+
+public import H28.Local.Splice
+
+@[expose] public section
 
 /-! Directions and the small-gate restriction after normalization. -/
 namespace H28.Local

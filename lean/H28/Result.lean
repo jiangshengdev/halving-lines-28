@@ -1,7 +1,11 @@
-import H28.Reduction
-import H28.Finite.Terminal
-import H28.Affine
-import H28.Local.Unordered
+module
+
+public import H28.Reduction
+public import H28.Finite.Terminal
+public import H28.Affine
+public import H28.Local.Unordered
+
+@[expose] public section
 
 /-!
 The maximum number of halving lines in a general-position set of 28

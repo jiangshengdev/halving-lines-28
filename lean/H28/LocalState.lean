@@ -1,5 +1,9 @@
-import H28.Prior
-import H28.Commute
+module
+
+public import H28.Prior
+public import H28.Commute
+
+@[expose] public section
 
 /-! A leg restricted to a group of labels. Slots are indexed from zero, and
 the state is extended by zero outside the occupied slots. An internal

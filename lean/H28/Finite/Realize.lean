@@ -1,4 +1,8 @@
-import H28.Finite.Sparse
+module
+
+public import H28.Finite.Sparse
+
+@[expose] public section
 
 /-! An independent forward interpreter for attainment witnesses.
 A nibble 0 advances one column. A positive nibble exchanges the
@@ -30,7 +34,7 @@ theorem swap_sound {j v u} (ok : swap j v = some u) : Asc v (j+1) u := by
     cases v with
     | nil => contradiction
     | cons x v =>
-      rw [swap,Option.map_eq_some'] at ok
+      rw [swap,Option.map_eq_some_iff] at ok
       obtain ⟨z,hz,rfl⟩ := ok
       cases ih hz with
       | mk l r lt => exact Asc.mk (x::l) r lt
@@ -72,7 +76,7 @@ theorem execute_sound {xs cs v u hs}
           cases h : swap j v with
           | none => simp [h] at ok
           | some b =>
-            simp only [h,Option.map_eq_some'] at ok
+            simp only [h,Option.map_eq_some_iff] at ok
             obtain ⟨⟨w,t⟩,run,e⟩ := ok
             cases e
             exact .take (swap_sound h) allow (ih run)

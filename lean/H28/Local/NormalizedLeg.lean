@@ -1,4 +1,8 @@
-import H28.Local.Lift
+module
+
+public import H28.Local.Lift
+
+@[expose] public section
 
 /-! Each actual leg has a normalization. Its fixed list consists precisely
 of the leg's original team. In particular this statement quantifies over
@@ -43,7 +47,7 @@ def team := fixed X.N.p (exits 11 X.raw)
 theorem p_eq : X.N.p = (row A 0).take 11 := by
   have h : X.N.p = (X.N.p ++ X.N.a).take 11 := by
     conv => rhs; arg 1; rw [← X.N.pk]
-    exact take_left.symm
+    exact take_append_length.symm
   exact h.trans (congrArg (List.take 11) X.N.src)
 
 theorem p_nodup : X.N.p.Nodup := by

@@ -1,5 +1,9 @@
-import H28.Lines
-import Mathlib.Data.Finite.Defs
+module
+
+public import H28.Lines
+public import Mathlib.Data.Finite.Defs
+
+@[expose] public section
 
 /-! Describe halving lines by arbitrary real affine equations. The two open
 half-plane counts force exactly two incident points when there are 28 points.
@@ -24,8 +28,8 @@ private theorem two_zeros (n : s.card = 28) (f : Point → ℝ)
     (hn : (s.filter fun p => f p < 0).card = 13) :
     (s.filter fun p => f p = 0).card = 2 := by
   let r := s.filter fun p => ¬ 0 < f p
-  have left := filter_card_add_filter_neg_card_eq_card (s:=s) (fun p => 0 < f p)
-  have right := filter_card_add_filter_neg_card_eq_card (s:=r) (fun p => f p < 0)
+  have left := card_filter_add_card_filter_not (s:=s) (fun p => 0 < f p)
+  have right := card_filter_add_card_filter_not (s:=r) (fun p => f p < 0)
   have neg : r.filter (fun p => f p < 0) = s.filter fun p => f p < 0 := by
     ext p
     simp only [r,mem_filter]

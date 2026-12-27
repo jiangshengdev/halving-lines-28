@@ -1,5 +1,9 @@
-import H28.Projection
-import H28.Counting
+module
+
+public import H28.Projection
+public import H28.Counting
+
+@[expose] public section
 
 namespace H28
 open Finset
@@ -28,7 +32,7 @@ theorem partition_sides {s : Finset Point} (gp : GeneralPosition s)
     · rintro ⟨hc,d⟩
       exact ⟨⟨fun e => (ne_of_lt d) (e ▸ det_self_right _ _),
         fun e => (ne_of_lt d) (e ▸ det_self_left _ _),hc⟩,not_lt_of_ge d.le⟩
-  have h := filter_card_add_filter_neg_card_eq_card (s:=rest) (fun c => 0 < det a b c)
+  have h := card_filter_add_card_filter_not (s:=rest) (fun c => 0 < det a b c)
   rw [hpos,hneg] at h
   have inb : b ∈ s.erase a := mem_erase.mpr ⟨Ne.symm hab,hb⟩
   have size := card_pos.mpr ⟨b,inb⟩

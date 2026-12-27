@@ -1,4 +1,8 @@
-import H28.Span
+module
+
+public import H28.Span
+
+@[expose] public section
 
 namespace H28.span
 variable {a b c n : Nat} {f g h : Nat → Nat}

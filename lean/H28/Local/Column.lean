@@ -1,5 +1,9 @@
-import H28.Local.Front
-import H28.Translate
+module
+
+public import H28.Local.Front
+public import H28.Translate
+
+@[expose] public section
 
 /-! Full physical column range and the optional first-column restriction.
 The key ranges of the two sides are disjoint. Sorting by the key never
@@ -126,7 +130,7 @@ theorem origin (small : ∀ e ∈ es, e.inner U → lo < e.gate) (b : Cap U F l 
     split
     · exact D.first_cap m t (by omega) b
     · exact range
-  · simp only [Transfer.columnKey,c,shift,fullKey,Move.mark,Move.shift]
+  · simp only [Transfer.columnKey,c,shift,fullKey,Move.mark,Move.shift] <;> cases j <;> rfl
 
 theorem order (second : Bool) :
     (marks U second es).Pairwise (fun a b => if second then compatible b a else compatible a b) := by

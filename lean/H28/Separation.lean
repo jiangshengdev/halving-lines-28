@@ -1,4 +1,8 @@
-import H28.Window
+module
+
+public import H28.Window
+
+@[expose] public section
 
 /-! At a repeated gate one of the intervening swaps touches an adjacent gate.
 The potential records whether a reversed pair is still in the two slots. -/

@@ -1,6 +1,10 @@
-import Lean.Replay
-import Lean.Util.CollectAxioms
-import Lean.Util.Path
+module
+
+public import Lean.Replay
+public import Lean.Util.CollectAxioms
+public import Lean.Util.Path
+
+@[expose] public section
 
 /-!
 Independent readback. Import compiled declarations as data only. Starting with the requested
@@ -53,8 +57,8 @@ def replay (modName : Name) (roots : List Name) : IO Unit := do
   let mut total := 0
   for group in groups do
     if !group.isEmpty then
-      let next ← Environment.replay group checked
-      checked := Environment.ofKernelEnv next.toKernelEnv
+      let next ← Kernel.Environment.replay group checked.toKernelEnv
+      checked := Environment.ofKernelEnv next
       total := total + group.size
   unless total == constants.size do
     throw <| IO.userError "missing declarations in module partition"
@@ -64,8 +68,9 @@ def replay (modName : Name) (roots : List Name) : IO Unit := do
   for key in roots do
     unless (checked.find? key).any (·.isTheorem) do
       throw <| IO.userError s!"theorem missing after replay {key}"
-    let (_, st) := ((CollectAxioms.collect key).run checked).run {}
-    IO.println s!"verified {key}  axioms {st.axioms}"
+    let (_, deps) ← (visit checked key).run {}
+    let axs := deps.toList.filterMap fun (n, v) => if v.isAxiom then some n else none
+    IO.println s!"verified {key}  axioms {axs.toArray}"
 
 end H28Replay
 

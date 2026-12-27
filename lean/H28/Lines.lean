@@ -1,4 +1,8 @@
-import H28.Local.GeometryAudit
+module
+
+public import H28.Local.GeometryAudit
+
+@[expose] public section
 
 /-! A halving line as a subset of the real plane. Equality here is equality
 of sets of points, so reversing its endpoints or presenting the same line

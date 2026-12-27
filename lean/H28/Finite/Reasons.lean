@@ -1,4 +1,8 @@
-import H28.Finite.Totals
+module
+
+public import H28.Finite.Totals
+
+@[expose] public section
 
 /-! Decode the packed first-failure counts into a record of ordinary natural
 numbers. There is no possibility of carry between the five fields since

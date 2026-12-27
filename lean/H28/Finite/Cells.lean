@@ -1,4 +1,8 @@
-import H28.Finite.Weight
+module
+
+public import H28.Finite.Weight
+
+@[expose] public section
 
 /-! Local indices i and j collide on a gate g exactly when i+j+f=g.
 For gate 13 the combined number of occupied cells is at most 14−f. -/

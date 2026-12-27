@@ -1,5 +1,9 @@
-import H28.Commute
-import H28.Finite.Model
+module
+
+public import H28.Commute
+public import H28.Finite.Model
+
+@[expose] public section
 
 /-! Relate sorted local exchanges to the finite two-sided projection.
 Empty columns above shift 14 may be skipped between the two active sides. -/

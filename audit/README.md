@@ -4,15 +4,15 @@ The principal statement is [`H28.halving_lines_28`](../lean/H28/Plane.lean). Its
 
 ## What was checked
 
-Run [`./verify.sh`](../verify.sh) from the repository root. Each verification uses a new temporary project. It copies only the Lean inputs, downloads all nine dependencies at the revisions in [lake-manifest.json](../lean/lake-manifest.json), and checks their revisions and tracked files before and after building. Large certificate modules build sequentially. No precompiled project modules are supplied. The tested toolchain is Lean 4.19.0, commit prefix `6caaee842e94`, on Linux x86-64. The SHA-256 of the Linux toolchain archive `lean-4.19.0-linux.tar.zst` used for these checks was `6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe`. Mathlib is pinned to `c44e0c8ee63ca166450922a373c7409c5d26b00b`.
+Run [`./verify.sh`](../verify.sh) from the repository root. Each verification uses a new temporary project. It copies only the Lean inputs, downloads all nine dependencies at the revisions in [lake-manifest.json](../lean/lake-manifest.json), and checks their revisions and tracked files before and after building. Large certificate modules build sequentially. The Mathlib cache supplies artifacts for the locked dependencies. All project modules build from source. The tested toolchain is Lean 4.37.0, commit prefix `8ace68f13a4e`, on Linux x86-64. The SHA-256 of the Linux toolchain archive `lean-4.37.0-linux.tar.zst` used for these checks was `7b808df6098591a7f3ce1d473e7a6d55043683fc9fb35242db744ce871f25a43`. Mathlib is pinned to `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`.
 
 | Receipt | What a clean run reproduces |
 | --- | --- |
-| [inputs.txt](inputs.txt) | Digest of the 210 proof inputs, covering 104 project modules, three audit files, 100 binary tables and three toolchain or Lake files |
+| [inputs.txt](inputs.txt) | Digest of the 213 inputs, covering 104 original project modules, Challenge, Solution, the Comparator config, three audit files, 100 binary tables and three toolchain or Lake files |
 | [axioms.txt](axioms.txt) | Theorem statements and all 201 `#print axioms` results from [Audit.lean](../lean/Audit.lean) |
 | [routes.txt](routes.txt) | The statement and proof dependencies checked by [Routes.lean](../lean/audit/Routes.lean) |
-| [replay.txt](replay.txt) | Empty-environment kernel replay of 12,549 declarations and all 201 named theorem roots |
-| [regeneration.txt](regeneration.txt) | Separate optional reconstruction of 113 generated files, totaling 21,454,589 bytes |
+| [replay.txt](replay.txt) | Empty-environment kernel replay of 15,474 declarations and all 201 named theorem roots |
+| [regeneration.txt](regeneration.txt) | Separate optional reconstruction of 113 generated files, totaling 21,455,099 bytes |
 
 The [runner](../lean/tools/verify.py) sorts proof input paths relative to `lean/` in lexicographic order. It hashes lines consisting of the lower-case file SHA-256, two spaces, the relative path and a newline. [SHA256SUMS](../SHA256SUMS) covers the full snapshot except itself. These hashes detect changes against a known digest. They are unsigned.
 
@@ -25,9 +25,9 @@ The axiom sets agree for every root between elaboration and replay.
 | Transitive axioms | Theorem roots |
 | --- | ---: |
 | None | 7 |
-| `propext` | 3 |
-| `propext`, `Quot.sound` | 18 |
-| `propext`, `Quot.sound`, `Classical.choice` | 173 |
+| `propext`, `Classical.choice` | 2 |
+| `propext`, `Quot.sound` | 1 |
+| `propext`, `Quot.sound`, `Classical.choice` | 191 |
 
 The principal theorem belongs to the last row. The proof uses no additional axioms, admitted results or native evaluation as a proof oracle. The [second proof](../lean/H28/Second.lean) uses normalized physical columns and a different product test. It shares the sweep, deletion argument, group-length bounds and one-group inclusion lemmas with the first proof.
 

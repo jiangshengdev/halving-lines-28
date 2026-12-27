@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 BASE = Path(__file__).resolve().parents[1]
 RECEIPTS = BASE.parent / "audit"
 PROOF_FILES = ("lean-toolchain", "lake-manifest.json", "lakefile.toml",
-               "H28.lean", "Audit.lean", "Replay.lean", "audit/Routes.lean")
+               "H28.lean", "Challenge.lean", "Solution.lean", "comparator.json", "Audit.lean", "Replay.lean", "audit/Routes.lean")
 MODULE = "H28"
 PRINCIPAL = "H28.halving_lines_28"
 
@@ -52,11 +52,6 @@ def fetch(work):
         git(path, "remote", "add", "origin", url)
         git(path, "fetch", "--quiet", "--no-tags", "--depth=1", "origin", rev)
         git(path, "checkout", "--quiet", "--detach", rev)
-        if name == "proofwidgets":
-            tag = "refs/tags/v0.0.57"
-            git(path, "fetch", "--quiet", "--depth=1", "origin", f"{tag}:{tag}")
-            if git(path, "rev-list", "-n", "1", tag) != rev:
-                raise ValueError("Wrong ProofWidgets tag")
     return packages
 
 
@@ -120,10 +115,14 @@ def main():
         compare("inputs.txt", copy_inputs(work))
         version = run(["lean", "--version"], cwd=work, check=True, stdout=PIPE, text=True).stdout
         print(version, end="", flush=True)
-        if "version 4.19.0," not in version or "commit 6caaee842e94" not in version:
+        if "version 4.37.0," not in version or "commit 8ace68f13a4e" not in version:
             raise ValueError("Install the exact Lean release specified in lean/lean-toolchain")
         packages = fetch(work)
         check_dependencies(work, packages)
+        imports = sorted({line.split()[2] for src in (work / "H28").rglob("*.lean")
+                          for line in src.read_text().splitlines()
+                          if line.startswith("public import Mathlib.")})
+        run(["lake", "exe", "cache", "get", *imports], check=True, cwd=work)
         # Avoid elaborating two large certificate modules simultaneously.
         for suffix in ("Finite.P799", "Finite.P979", "Finite.P997", "Finite.P889",
                        "Finite.P898", "Finite.P988", "Finite.Terminal", "Finite.Occupancy",
@@ -131,7 +130,7 @@ def main():
                        "Join.J889c"):
             run(["lake", "build", "H28." + suffix], check=True, cwd=work,
                 env=dict(os.environ, LEAN_NUM_THREADS="1"))
-        run(["lake", "build"], check=True, cwd=work)
+        run(["lake", "build", "H28", "Challenge", "Solution"], check=True, cwd=work)
         for source in [work / "H28.lean", *(work / "H28").rglob("*.lean")]:
             obj = work / ".lake/build/lib/lean" / source.relative_to(work).with_suffix(".olean")
             if not obj.is_file():

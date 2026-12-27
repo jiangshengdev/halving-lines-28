@@ -1,4 +1,9 @@
-import H28.Window
+module
+
+public import Mathlib.Data.Finset.Basic
+public import H28.Window
+
+@[expose] public section
 
 /-! The labels permanently in a prefix. Consecutive of the three arcs meet at
 opposite states, so no two of their permanent sets have a label in common. -/
@@ -55,7 +60,7 @@ theorem stay_step (k : Nat) (atime : a ≤ t) :
     obtain ⟨u,h,_⟩ := w.lost hz atime hz'
     exact mem_insert.mpr (.inl (w.single h ev).1)
   have card := card_le_card incl
-  rw [card_insert_of_not_mem gone] at card
+  rw [card_insert_of_notMem gone] at card
   unfold gate
   rw [w.event_of_step ev, hit_yes e]
   exact card

@@ -1,6 +1,10 @@
-import H28.Shallow
-import H28.Separation
-import H28.Counting
+module
+
+public import H28.Shallow
+public import H28.Separation
+public import H28.Counting
+
+@[expose] public section
 
 /-! All the hypotheses of the four-gate budget follow from a 28-label sweep. -/
 namespace H28

@@ -1,4 +1,8 @@
-import H28.GateSplit
+module
+
+public import H28.GateSplit
+
+@[expose] public section
 
 /-! Mixed exchanges in a leg with one free label. We count predecessors of that
 label in the two moving groups. These counts are monotone in opposite directions

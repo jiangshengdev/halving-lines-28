@@ -1,4 +1,8 @@
-import H28.LegCount
+module
+
+public import H28.LegCount
+
+@[expose] public section
 
 /-!
 Three legs with reversed seams. Outsider monotonicity follows before any

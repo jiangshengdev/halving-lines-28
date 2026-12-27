@@ -1,4 +1,8 @@
-import H28.Occupancy
+module
+
+public import H28.Occupancy
+
+@[expose] public section
 
 /-!
 Packed join of three occupancy profiles. One bit per gate and first-side index.

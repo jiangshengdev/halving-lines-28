@@ -1,6 +1,10 @@
-import H28.Word
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Range
+module
+
+public import H28.Word
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Range
+
+@[expose] public section
 
 /-! Zero-based positions of a finite word. -/
 namespace H28
@@ -93,8 +97,8 @@ theorem rank_mirror (hx : x ∈ s) (t : Nat) :
     · rintro (e|h)
       · exact (he e).elim
       · exact ⟨(w.domain h).2, w.asymm h⟩
-  have h := filter_card_add_filter_neg_card_eq_card (s:=s) p
-  rw [neg, card_insert_of_not_mem (w.self_not_mem _ _)] at h
+  have h := card_filter_add_card_filter_not (s:=s) p
+  rw [neg, card_insert_of_notMem (w.self_not_mem _ _)] at h
   exact (Nat.add_assoc _ _ _).trans h
 
 theorem exchange {x y : α} {t : Nat} (h : w.step t x y) :
@@ -135,7 +139,7 @@ theorem exchange {x y : α} {t : Nat} (h : w.step t x y) :
       fun g => (w.others h a b x).mp (g.resolve_left b)⟩
   have ynot : y ∉ w.below t x := fun hy => w.asymm h.1 (w.mem_below.mp hy)
   unfold rank
-  rw [e, f, k, card_insert_of_not_mem ynot, card_insert_of_not_mem (w.self_not_mem _ _)]
+  rw [e, f, k, card_insert_of_notMem ynot, card_insert_of_notMem (w.self_not_mem _ _)]
   exact ⟨rfl, rfl, rfl⟩
 
 theorem unchanged (h : w.step t x y) (zx : z ≠ x) (zy : z ≠ y) :

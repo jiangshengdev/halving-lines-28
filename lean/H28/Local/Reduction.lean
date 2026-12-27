@@ -1,5 +1,9 @@
-import H28.Local.Full
-import H28.Reduction
+module
+
+public import H28.Local.Full
+public import H28.Reduction
+
+@[expose] public section
 
 /-! Close the general reduction using the unmodified physical columns.
 This path uses the same finite obligation and length reduction as the

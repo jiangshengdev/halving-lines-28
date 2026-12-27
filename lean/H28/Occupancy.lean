@@ -1,5 +1,9 @@
-import H28.Finite.Model
-import H28.Prefix
+module
+
+public import H28.Finite.Model
+public import H28.Prefix
+
+@[expose] public section
 
 /-!
 At gate 13, represent the local indices of the two groups in an arc of
@@ -28,12 +32,12 @@ private theorem count_eq (m o n : Nat) :
   induction n with
   | zero => simp [countBits]
   | succ n ih =>
-    rw [range_succ,filter_insert,countBits]
+    rw [range_add_one,filter_insert,countBits]
     cases h : m.testBit (o+n) with
     | false => simp only [Bool.false_eq_true,if_false,Bool.toNat_false,Nat.add_zero,ih]
     | true =>
-      rw [if_pos rfl,card_insert_of_not_mem,ih,Bool.toNat_true]
-      exact fun mem => not_mem_range_self (mem_filter.mp mem).1
+      rw [if_pos rfl,card_insert_of_notMem,ih,Bool.toNat_true]
+      exact fun mem => notMem_range_self (mem_filter.mp mem).1
 
 theorem width_eq (m : Nat) : width m = spread m :=
   congrArg₂ Nat.add (count_eq m 8 8) (count_eq m 32 8)

@@ -1,4 +1,8 @@
-import H28.Finite.Attainment
+module
+
+public import H28.Finite.Attainment
+
+@[expose] public section
 
 /-! Exact records for all nine oriented score bands, and the symmetry that
 reduces the display to six bands. No symmetry was assumed in the exclusion. -/

@@ -1,5 +1,9 @@
-import H28.Finite.Model
-import H28.Finite.Bytes
+module
+
+public import H28.Finite.Model
+public import H28.Finite.Bytes
+
+@[expose] public section
 
 /-!
 Lehmer ranks give the same adjacent-swap offsets on periodically repeating

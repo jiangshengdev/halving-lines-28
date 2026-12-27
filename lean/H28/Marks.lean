@@ -1,4 +1,8 @@
-import Std
+module
+
+public import Std
+
+@[expose] public section
 
 /-!
 Three poles without a general-position-in-time assumption.  Positions are zero based,

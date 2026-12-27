@@ -1,5 +1,9 @@
-import H28.Local.Normalize
-import H28.GateSplit
+module
+
+public import H28.Local.Normalize
+public import H28.GateSplit
+
+@[expose] public section
 
 /-! Charges associated with physical gates and unordered pairs. -/
 namespace H28.Local

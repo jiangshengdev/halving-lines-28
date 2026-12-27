@@ -1,4 +1,8 @@
-import H28.Join.Tables
+module
+
+public import H28.Join.Tables
+
+@[expose] public section
 
 /-!
 Precisely what the remaining single-group calculation must certify. Each

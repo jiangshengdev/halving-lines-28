@@ -1,4 +1,8 @@
-import H28.Prior
+module
+
+public import H28.Prior
+
+@[expose] public section
 
 /-! The three directed legs A, mirror B, C join in a single orientation.
 Every swap in the joined sequence is oriented according to the start of A. -/
@@ -24,7 +28,7 @@ def mirror : Leg s :=
 theorem mirror_stamp (ht : t ≤ D.len) : D.mirror.stamp t = D.stamp t + D.w.L := by
   unfold len at ht
   simp only [stamp,mirror]
-  split <;> omega
+  rcases Bool.eq_false_or_eq_true D.back with e|e <;> simp [e] <;> omega
 
 theorem mirror_R (ht : t ≤ D.len) : D.mirror.R t x y ↔ D.R t y x := by
   unfold R
@@ -76,8 +80,8 @@ theorem opposite {U : Finset α} (sub : U ⊆ s) (hx : x ∈ U) :
       · exact ⟨hx,fun r => A.ne r rfl⟩
       · exact ⟨m,A.asymm q⟩
   have no : x ∉ U.filter (fun z => C.finish z x) := fun m => C.ne (mem_filter.mp m).2 rfl
-  have h := filter_card_add_filter_neg_card_eq_card (s:=U) (fun z => A.start z x)
-  rw [eq,card_insert_of_not_mem no] at h
+  have h := card_filter_add_card_filter_not (s:=U) (fun z => A.start z x)
+  rw [eq,card_insert_of_notMem no] at h
   exact (Nat.add_assoc _ _ _).trans h
 
 end Chain

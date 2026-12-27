@@ -1,5 +1,9 @@
-import H28.Certificate
-import H28.Statement
+module
+
+public import H28.Certificate
+public import H28.Statement
+
+@[expose] public section
 
 namespace H28
 open Finset

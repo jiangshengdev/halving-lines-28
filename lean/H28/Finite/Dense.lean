@@ -1,4 +1,8 @@
-import H28.Finite.Rank
+module
+
+public import H28.Finite.Rank
+
+@[expose] public section
 
 /-! A potential for all suffixes of a group projection.
 All arithmetic is over natural numbers with no machine integer bound. -/

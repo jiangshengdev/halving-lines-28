@@ -1,4 +1,8 @@
-import H28.Local.Arc
+module
+
+public import H28.Local.Arc
+
+@[expose] public section
 
 /-! Prefix counts on explicit rows. No clipping of columns is needed for
 the normalized runs, since the permanent prefix stays to the left. -/
@@ -59,7 +63,7 @@ theorem front_gap (U : Finset α) (l : List α) (h : i ≤ j) :
 theorem prior_split (n : (l ++ z :: r).Nodup) :
     prior U (l ++ z :: r) z = (restrict U l).length := by
   have h : z ∉ l := fun hz => (nodup_parts n).2.2 _ hz mem_cons_self
-  rw [prior,idxOf_append_of_not_mem h,idxOf_cons_self,Nat.add_zero,front,take_left]
+  rw [prior,idxOf_append_of_notMem h,idxOf_cons_self,Nat.add_zero,front,take_append_length]
 
 theorem prior_reverse (n : l.Nodup) (m : z ∈ l) (off : z ∉ U) :
     prior U l z + prior U l.reverse z = (restrict U l).length := by
@@ -85,8 +89,8 @@ theorem parts : front U (e.gate-1) e.src = (restrict U e.l).length ∧
     front U e.gate e.src = (restrict U e.l).length + hit (e.x ∈ U) ∧
     front U (e.gate+1) e.src = (restrict U e.l).length + hit (e.x ∈ U) + hit (e.y ∈ U) := by
   unfold front gate src
-  rw [Nat.add_sub_cancel,take_left,take_append 1,show e.l.length+1+1=e.l.length+2 by omega,
-    take_append 2]
+  rw [Nat.add_sub_cancel,take_append_length,take_length_add_append 1,show e.l.length+1+1=e.l.length+2 by omega,
+    take_length_add_append 2]
   by_cases a : e.x ∈ U <;> by_cases b : e.y ∈ U <;>
     simp [a,b,hit,restrict, Nat.add_assoc]
 

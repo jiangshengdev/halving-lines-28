@@ -1,10 +1,14 @@
-import H28.Reduction
-import H28.Join.Coverage
-import H28.Join.J799
-import H28.Join.J889
-import H28.Join.J889a
-import H28.Join.J889b
-import H28.Join.J889c
+module
+
+public import H28.Reduction
+public import H28.Join.Coverage
+public import H28.Join.J799
+public import H28.Join.J889
+public import H28.Join.J889a
+public import H28.Join.J889b
+public import H28.Join.J889c
+
+@[expose] public section
 
 /-! All five joins. At the given total of 47 the three groups have
 aggregate score at least 77. In the second family only one point of

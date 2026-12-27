@@ -23,4 +23,4 @@ H28/Finite/Price/*.bin: 100 files match byte for byte
 H28/Finite/Attainment.lean: 1 files match byte for byte
 H28/Join/Tables.lean: 1 files match byte for byte
 H28/Join/J[0-9]*.lean: 5 files match byte for byte
-Verified 113 regenerated files, 21454589 bytes
+Verified 113 regenerated files, 21455099 bytes

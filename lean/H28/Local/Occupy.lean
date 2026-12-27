@@ -1,4 +1,9 @@
-import H28.Local.Track
+module
+
+public import Mathlib.Data.Finset.Basic
+public import H28.Local.Track
+
+@[expose] public section
 
 /-! Complementary cells of two groups cannot both occur. The argument
 applies directly to physical hits and does not require a lower bound on

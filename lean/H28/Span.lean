@@ -1,4 +1,8 @@
-import Std
+module
+
+public import Std
+
+@[expose] public section
 
 /-! Half-open sums with idle ticks. A simple recursion avoids any assumptions about
 the boundedness of functions outside the interval. -/

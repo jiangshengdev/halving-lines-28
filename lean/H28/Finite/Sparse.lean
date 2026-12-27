@@ -1,4 +1,8 @@
-import H28.Finite.Weight
+module
+
+public import H28.Finite.Weight
+
+@[expose] public section
 
 /-!
 Inductive invariant for every prefix. Either its score plus the checked
@@ -42,6 +46,7 @@ theorem Index.lookup_mem {key f t} (h : Index.lookup key f t = true) :
   | nil => contradiction
   | node e l r ihl ihr =>
     rw [Index.lookup] at h
+    dsimp only at h
     simp only [Index.list,List.mem_cons,List.mem_append]
     split at h
     next =>

@@ -1,4 +1,8 @@
-import H28.Local.Walk
+module
+
+public import H28.Local.Walk
+
+@[expose] public section
 
 /-! Crossing a contiguous block and sorting between endpoint rows using only
 the pairs for which those endpoints force an exchange. -/

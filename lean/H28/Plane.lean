@@ -1,4 +1,8 @@
-import H28.Result
+module
+
+public import H28.Result
+
+@[expose] public section
 
 /-! The full statement written with ordinary real arithmetic, finite
 sets and equality of subsets of the plane. It contains no problem-specific

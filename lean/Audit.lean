@@ -1,4 +1,8 @@
-import H28
+module
+
+public import H28
+
+@[expose] public section
 
 #check H28.halving_lines_28
 #check H28.target

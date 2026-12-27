@@ -1,4 +1,8 @@
-import H28.Finite.Cells
+module
+
+public import H28.Finite.Cells
+
+@[expose] public section
 
 /-! First-failure counts on the full Cartesian product.
 The five counts use base 100000. A single survivor contributes 10^20,

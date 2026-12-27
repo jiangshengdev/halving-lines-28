@@ -1,4 +1,8 @@
-import H28.Word
+module
+
+public import H28.Word
+
+@[expose] public section
 
 /-!
 A simple schedule only orders the forward pairs. For increasing x,y,z the outer

@@ -1,4 +1,8 @@
-import Std
+module
+
+public import Std
+
+@[expose] public section
 
 /-!
 Finite runs of adjacent exchanges. A move records both rows around the exchanged

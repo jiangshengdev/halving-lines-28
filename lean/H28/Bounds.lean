@@ -1,6 +1,10 @@
-import H28.Geometry
-import H28.Lower
-import H28.Deep
+module
+
+public import H28.Geometry
+public import H28.Lower
+public import H28.Deep
+
+@[expose] public section
 
 namespace H28
 

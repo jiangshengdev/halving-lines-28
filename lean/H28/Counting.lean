@@ -1,5 +1,9 @@
-import H28.Events
-import Mathlib.Data.Finset.Prod
+module
+
+public import H28.Events
+public import Mathlib.Data.Finset.Prod
+
+@[expose] public section
 
 namespace H28
 open Finset
@@ -11,10 +15,10 @@ theorem span_filter (P : ℕ → Prop) [DecidablePred P] (n : ℕ) :
   induction n with
   | zero => simp
   | succ n ih =>
-    rw [span.succ (Nat.zero_le n), ih, range_succ]
+    rw [span.succ (Nat.zero_le n), ih, range_add_one]
     by_cases p : P n
-    · rw [hit_yes p, filter_insert, if_pos p, card_insert_of_not_mem]
-      exact fun h => not_mem_range_self (mem_filter.mp h).1
+    · rw [hit_yes p, filter_insert, if_pos p, card_insert_of_notMem]
+      exact fun h => notMem_range_self (mem_filter.mp h).1
     · rw [hit_no p, filter_insert, if_neg p, Nat.add_zero]
 
 namespace Word
@@ -52,7 +56,7 @@ theorem double_forward [DecidableEq α] (B : α → α → Prop) [∀ x y, Decid
         w.asymm r⟩
     · exact fun _ _ => rfl
     · exact fun _ _ => rfl
-  have a := filter_card_add_filter_neg_card_eq_card (s:=all) F
+  have a := card_filter_add_card_filter_not (s:=all) F
   rw [hf,hr] at a
   exact a.symm.trans (by omega)
 

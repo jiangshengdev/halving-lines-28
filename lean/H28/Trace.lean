@@ -1,6 +1,10 @@
-import H28.LocalState
-import H28.Splice
-import H28.Finite.Model
+module
+
+public import H28.LocalState
+public import H28.Splice
+public import H28.Finite.Model
+
+@[expose] public section
 
 /-! Extract exactly the internal exchanges, retaining an arbitrary gate annotation.
 Every emitted letter has a source transition. Counts and start/end states are preserved. -/

@@ -1,4 +1,8 @@
-import H28.Teams
+module
+
+public import H28.Teams
+
+@[expose] public section
 
 /-! Each gate at or above 11 is partitioned according to the moving groups.
 At gate 11 an excursion by the spare label, if needed, is charged separately. -/

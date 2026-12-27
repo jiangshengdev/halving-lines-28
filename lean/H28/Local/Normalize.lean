@@ -1,4 +1,8 @@
-import H28.Local.Trace
+module
+
+public import H28.Local.Trace
+
+@[expose] public section
 
 /-! Prefix normalization for an arbitrary finite run, including the empty run. -/
 namespace H28.Local

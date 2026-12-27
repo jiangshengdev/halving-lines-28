@@ -1,4 +1,8 @@
-import Std
+module
+
+public import Std
+
+@[expose] public section
 
 /-! Digitwise comparisons checked by the kernel using arbitrary-precision naturals.
 Each digit occupies one byte. A certificate can choose its own potential, but

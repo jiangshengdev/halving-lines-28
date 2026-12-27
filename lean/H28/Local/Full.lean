@@ -1,4 +1,8 @@
-import H28.Local.Occupy
+module
+
+public import H28.Local.Occupy
+
+@[expose] public section
 
 /-! The joint no-spare cover. Each choice can be relaxed at all small
 gates without changing a single hit. -/

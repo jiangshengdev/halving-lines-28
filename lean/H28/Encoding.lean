@@ -1,7 +1,11 @@
-import H28.Trace
-import H28.Offsets
-import H28.Translate
-import H28.Cells
+module
+
+public import H28.Trace
+public import H28.Offsets
+public import H28.Translate
+public import H28.Cells
+
+@[expose] public section
 
 /-!
 Keep true local gates, clamping the physical offset below by the permanent

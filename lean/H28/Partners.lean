@@ -1,4 +1,8 @@
-import H28.GateSplit
+module
+
+public import H28.GateSplit
+
+@[expose] public section
 
 /-!
 For the coarse bounds there is no need to construct a normalized permutation.
@@ -134,7 +138,7 @@ theorem row_cap (sub : U ⊆ s) (out : Outward D U) (x : α) :
       exact (card_insert_le _ _).trans (Nat.succ_le_succ ((card_insert_le _ _).trans
         (Nat.succ_le_succ (card_singleton _).le)))
     have split : (S.filter low).card + R.card = S.card :=
-      filter_card_add_filter_neg_card_eq_card low
+      card_filter_add_card_filter_not low
     omega
   · rw [not_nonempty_iff_eq_empty.mp ne,card_empty];omega
 

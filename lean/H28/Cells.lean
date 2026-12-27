@@ -1,4 +1,8 @@
-import H28.GateSplit
+module
+
+public import H28.GateSplit
+
+@[expose] public section
 
 /-! At a same-group exchange, record the number of group members strictly
 before the higher slot. This index is unchanged under time reversal. At two

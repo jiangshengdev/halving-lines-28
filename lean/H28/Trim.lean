@@ -1,4 +1,8 @@
-import H28.Window
+module
+
+public import H28.Window
+
+@[expose] public section
 
 /-!
 Delete three extreme labels. The selected time intervals are before the
@@ -100,7 +104,7 @@ private theorem erase_filter {A : Finset α} {z : α} (hz : z ∈ A)
     rw [card_erase_of_mem m, hit_yes h]
     omega
   · have m : z ∉ A.filter P := fun k => h (mem_filter.mp k).2
-    rw [erase_eq_of_not_mem m, hit_no h, Nat.add_zero]
+    rw [erase_eq_of_notMem m, hit_no h, Nat.add_zero]
 
 theorem rank_eq (hx : x ∈ T.core) (t : Nat) :
     w.rank t x = T.inner.rank t x +

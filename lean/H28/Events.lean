@@ -1,6 +1,10 @@
-import H28.Ranks
-import H28.Span
-import H28.Budget
+module
+
+public import H28.Ranks
+public import H28.Span
+public import H28.Budget
+
+@[expose] public section
 
 /-! Time-local indicators, antipodal invariance and the exact contribution of a pole. -/
 namespace H28

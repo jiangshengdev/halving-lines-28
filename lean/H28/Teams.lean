@@ -1,4 +1,8 @@
-import H28.Prefix
+module
+
+public import H28.Prefix
+
+@[expose] public section
 
 namespace H28
 open Finset

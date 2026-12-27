@@ -1,6 +1,10 @@
-import H28.Profiles
-import H28.Ordinal
-import H28.Bounds
+module
+
+public import H28.Profiles
+public import H28.Ordinal
+public import H28.Bounds
+
+@[expose] public section
 
 /-!
 Exact boundary between the general argument and the remaining finite proof.

@@ -1,4 +1,8 @@
-import H28.Local.Sorted
+module
+
+public import H28.Local.Sorted
+
+@[expose] public section
 
 /-! Exact scores and the seam parameter for a free label. Every hit has
 a physical origin, even outside the scoring band. -/

@@ -1,4 +1,8 @@
-import Std
+module
+
+public import Std
+
+@[expose] public section
 
 /-!
 The three sorted lengths have sum 24 or 25. Enumerate the second and third

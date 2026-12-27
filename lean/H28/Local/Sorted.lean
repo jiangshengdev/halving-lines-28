@@ -1,4 +1,8 @@
-import H28.Local.Rows
+module
+
+public import H28.Local.Rows
+
+@[expose] public section
 
 /-! A sorted walk carries a witness column for each physical hit.
 Some columns may be unused. Repeated hits in a column retain their order. -/

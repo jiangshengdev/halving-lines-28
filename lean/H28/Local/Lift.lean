@@ -1,4 +1,8 @@
-import H28.Local.Accounting
+module
+
+public import H28.Local.Accounting
+
+@[expose] public section
 
 /-! Convert the original directed legs into finite adjacent-swap runs. All
 test functions of the ordered pair and physical gate have the same count.
@@ -17,7 +21,7 @@ def row (t : Nat) : List α := List.ofFn fun i : Fin s.card =>
 theorem row_at (hi : i < (row A t).length) :
     (row A t)[i] ∈ s ∧ A.rank t (row A t)[i] = i := by
   unfold row
-  rw [List.getElem_ofFn]
+  erw [List.getElem_ofFn]
   exact Classical.choose_spec (A.w.has_rank (A.stamp t) (show i < s.card by simpa using hi))
 
 theorem row_get (hx : x ∈ s) (hi : i < (row A t).length) (h : A.rank t x = i) :

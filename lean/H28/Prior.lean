@@ -1,5 +1,9 @@
-import H28.Lengths
-import H28.GateSplit
+module
+
+public import H28.Lengths
+public import H28.GateSplit
+
+@[expose] public section
 
 /-! The number of predecessors in a group gives its zero-based position.
 An outsider also has a predecessor count, without occupying a group position. -/
@@ -87,7 +91,7 @@ theorem prior_bonus (sub : U ⊆ s) (j c : Nat) :
   apply card_le_card_of_injOn (fun y => D.prior U 0 y - j)
   · intro x hx
     obtain ⟨_,lo,hi⟩ := mem_filter.mp hx
-    exact mem_range.mpr (by omega)
+    exact mem_range.mpr (by change D.prior U 0 x - j < c-j; omega)
   · intro x hx y hy eq
     change D.prior U 0 x - j = D.prior U 0 y - j at eq
     obtain ⟨a,b,_⟩ := mem_filter.mp hx

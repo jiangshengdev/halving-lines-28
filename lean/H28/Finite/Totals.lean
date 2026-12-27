@@ -1,10 +1,14 @@
-import H28.Finite.Tally
-import H28.Finite.P799
-import H28.Finite.P979
-import H28.Finite.P997
-import H28.Finite.P889
-import H28.Finite.P898
-import H28.Finite.P988
+module
+
+public import H28.Finite.Tally
+public import H28.Finite.P799
+public import H28.Finite.P979
+public import H28.Finite.P997
+public import H28.Finite.P889
+public import H28.Finite.P898
+public import H28.Finite.P988
+
+@[expose] public section
 
 /-! Counts per admissible deficit. The order of the three bands is the
 order of the three groups, with each profile in its actual orientation. -/

@@ -1,6 +1,10 @@
-import H28.Assignment
-import H28.Prior
-import H28.Coarse
+module
+
+public import H28.Assignment
+public import H28.Prior
+public import H28.Coarse
+
+@[expose] public section
 
 /-!
 No blocked-permutation optimization is needed for the coarse cases. Charge
@@ -131,7 +135,7 @@ theorem complementary : A.prior B.team 0 z + C.prior B.team C.len z = B.team.car
     intro u hu
     have ne : u ≠ z := fun e => P.nb (e ▸ hu)
     exact (A.w.flip (t:=A.stamp 0) (B.team_sub hu) P.member ne).trans (P.ca u z).symm
-  have total := filter_card_add_filter_neg_card_eq_card (s:=B.team) (fun u => A.R 0 u z)
+  have total := card_filter_add_card_filter_not (s:=B.team) (fun u => A.R 0 u z)
   rw [eq] at total
   exact total
 

@@ -1,4 +1,8 @@
-import Std
+module
+
+public import Std
+
+@[expose] public section
 
 /-!
 A column sort for adjacent exchanges. A gate numbered `i` acts on slots

@@ -1,5 +1,9 @@
-import H28.Deletion
-import H28.Stay
+module
+
+public import H28.Deletion
+public import H28.Stay
+
+@[expose] public section
 
 /-!
 A universal shallow-edge recurrence on the original half-period, valid on
@@ -53,11 +57,12 @@ theorem recurrence (room : 2*k+4 ≤ s.card) (pos : 1 ≤ k) :
   have h := T.W.sum_mono
     (f:=fun t => T.inner.event (under T.core.card k) t + T.inner.gate k t)
     (g:=T.live (Shallow s.card k)) (fun _ cov => T.shallow_tick room pos cov)
-  rw [T.W.sum_add,T.inner.sum_event T.W (sym_under _ _)] at h
+  erw [T.W.sum_add,T.inner.sum_event T.W (sym_under _ k)] at h
   have d := T.shallow_charge room
   unfold Word.shallow Word.gates
   rw [T.total (sym_shallow _ _)]
-  omega
+  rw [Nat.add_assoc, Nat.add_comm (6*k+3)]
+  exact Nat.add_le_add h d
 
 theorem recurrence_step (room : 2*k+4 ≤ s.card) (pos : 2 ≤ k) :
     6*k+3 + T.inner.shallow (k-2) + (3*k-(s.card-3)) ≤ w.shallow k := by

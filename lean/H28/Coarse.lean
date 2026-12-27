@@ -1,5 +1,9 @@
-import H28.FreeMixed
-import H28.Lengths
+module
+
+public import H28.FreeMixed
+public import H28.Lengths
+
+@[expose] public section
 
 /-! The coarse reduction separates the per-group estimates from the cyclic
 bookkeeping. Rotation and reversal allow the three lengths to be sorted. -/

@@ -1,5 +1,9 @@
-import H28.Chain
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+
+public import H28.Chain
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+@[expose] public section
 
 /-! Prefix counters on a directed leg. In an outward moving group each mixed
 departure consumes exactly one unit of the corresponding prefix counter. -/
@@ -135,7 +139,7 @@ theorem inc_front (sub : U ⊆ s) (hx : x ∈ U) (k : Nat) (eq : D.rank t x = k)
       · exact ⟨hx,by omega⟩
       · exact ⟨m,by omega⟩
   unfold front
-  rw [id,card_insert_of_not_mem]
+  rw [id,card_insert_of_notMem]
   exact fun h => (Nat.ne_of_lt (mem_filter.mp h).2) eq
 
 theorem same_front (sub : U ⊆ s) (hx : x ∈ s) (nx : x ∉ U) (k : Nat) (eq : D.rank t x = k) :

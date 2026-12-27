@@ -1,4 +1,8 @@
-import H28.GateSplit
+module
+
+public import H28.GateSplit
+
+@[expose] public section
 
 /-! Offsets count the outsiders before a local gate. On an outward leg,
 an inversion of offsets can only occur at disjoint local gates. -/

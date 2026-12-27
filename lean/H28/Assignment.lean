@@ -1,5 +1,9 @@
-import H28.Partners
-import H28.Rows
+module
+
+public import H28.Partners
+public import H28.Rows
+
+@[expose] public section
 
 /-!
 Split all unordered pairs of one group between two outward-reading legs.
@@ -42,7 +46,7 @@ theorem partition (y : α) (hy : y ∈ U) :
     rw [mem_filter,mem_filter,show x ∈ S ↔ x ∈ U ∧ D.start x y from mem_filter,and_assoc]
     exact ⟨fun g => ⟨g.1,(h.there g.2).1,g.2⟩,fun g => ⟨g.1,g.2.2⟩⟩
   rw [before,after,Nat.add_comm]
-  exact filter_card_add_filter_neg_card_eq_card (s:=S) (fun x => (y,x) ∈ N)
+  exact card_filter_add_card_filter_not (s:=S) (fun x => (y,x) ∈ N)
 
 theorem missed (y : α) : Rows.row N y ≤ (D.untouched U y).card := by
   rw [Rows.row_eq h.opp]

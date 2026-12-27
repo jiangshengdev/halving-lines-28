@@ -1,5 +1,9 @@
-import H28.Deep
-import H28.Intervals
+module
+
+public import H28.Deep
+public import H28.Intervals
+
+@[expose] public section
 
 /-!
 A finite directed part of a half-period. `rev` reverses time and keeps the physical
@@ -56,7 +60,7 @@ theorem rev_stamp (ht : t ≤ D.len) : D.rev.stamp t = D.stamp (D.len-t) := by
   have := D.ab
   unfold len at *
   simp only [rev,stamp]
-  cases D.back <;> simp <;> omega
+  rcases Bool.eq_false_or_eq_true D.back with e|e <;> simp [e] <;> omega
 
 theorem rev_R (ht : t ≤ D.len) : D.rev.R t x y ↔ D.R (D.len-t) x y := by
   unfold R

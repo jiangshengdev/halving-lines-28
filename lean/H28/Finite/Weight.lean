@@ -1,4 +1,8 @@
-import H28.Finite.Dense
+module
+
+public import H28.Finite.Dense
+
+@[expose] public section
 
 /-! The state-dependent increments pay exactly 2h−R, with h the number
 of central events and R the number of occupied central cells. -/

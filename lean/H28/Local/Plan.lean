@@ -1,4 +1,8 @@
-import H28.Local.Sort
+module
+
+public import H28.Local.Sort
+
+@[expose] public section
 
 /-!
 A prefix state consists of never-departed initial residents I, still listed in

@@ -1,4 +1,8 @@
-import H28.Local.GeometryAudit
+module
+
+public import H28.Local.GeometryAudit
+
+@[expose] public section
 
 /-! The ordered count divided by two agrees with the cardinality of
 literal unordered endpoint sets and with the number of distinct lines.
@@ -20,7 +24,7 @@ def lines (s : Finset Point) := (directed s).image line
 
 theorem mem_directed : (a,b) ∈ directed s ↔
     a ∈ s ∧ b ∈ s ∧ a ≠ b ∧ positive s a b = 13 ∧ negative s a b = 13 := by
-  simp [directed,Bisects,and_assoc]
+  rw [directed,mem_filter,mem_product,Bisects,and_assoc]
 
 theorem mem_unordered {t : Finset Point} : t ∈ unordered s ↔
     ∃ a ∈ s, ∃ b ∈ s, a ≠ b ∧ positive s a b = 13 ∧ negative s a b = 13 ∧ t = {a,b} := by

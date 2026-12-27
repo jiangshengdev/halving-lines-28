@@ -1,4 +1,8 @@
-import H28.Trim
+module
+
+public import H28.Trim
+
+@[expose] public section
 
 /-! Separate surviving from deleted events and account for double charges.
 No matching is required between different cuts, only periodic weights. -/

@@ -1,12 +1,31 @@
 # The maximum number of halving lines on 28 points
 
-**Halving Lines on 28 Points** · Version 1 · 23 December 2026
+**Palomar preparation branch** · Lean 4.37.0
 
 **h(28) = 63.** Given 28 points in the real plane with no three collinear, at most 63 distinct lines have 13 points in each open half-plane. The [integer configuration](lean/H28/Certificate.lean) attains this bound.
 
 [Read the preprint](preprint/halving-lines.pdf) · [View its source](preprint/halving-lines.tex) · [Inspect the exact theorem](lean/H28/Plane.lean) · [Review the kernel audit](audit/README.md)
 
 This **AI-assisted research preprint** and its Lean 4 formalization are publicly available. OpenAI Codex helped develop the proof and formalization. Claude and Gemini independently reviewed the computational proof. The preprint has not undergone human peer review. See [contributions, citation and reuse](CONTRIBUTIONS.md) for the scope of these checks and the project’s attribution policy.
+
+## What changed in this branch
+
+The [original source](https://github.com/jiangshengdev/halving-lines-28/tree/4fa7f19ef01f54652182fbde4fc8e8e482bf5dfb)
+and [original verification](https://github.com/jiangshengdev/halving-lines-28/actions/runs/52104246458)
+use Lean 4.19.0. The published [Hexagon preprint by Jiang Sheng](https://hexagonmath.org/2612.09142v1)
+describes the AI contribution and lack of independent human verification.
+The entire Lean development now uses the module system. The 100 binary
+tables are unchanged. To limit the cost of decimal conversion during export,
+the elaborator expresses each table as a sum of shifted numerals of at most
+512 bytes each.
+
+[Challenge](lean/Challenge.lean) imports two Mathlib modules and states the
+original theorem directly. Its deliberate statement hole belongs only to
+the comparison target. [Solution](lean/Solution.lean) imports the full proof
+of the result and applies it at the same type. For local comparison, start
+from a fresh checkout on Linux with bubblewrap and run
+`cd lean && lake comparator --config comparator.json`.
+Palomar requires a separate full mechanical workflow before intake.
 
 ## What Lean proves
 
@@ -26,17 +45,17 @@ The two certificate checks share the sweep, deletion argument, bounds on group s
 
 ## Reproduce the check
 
-Use Linux with Bash, Git, GNU coreutils, Python 3.10 or newer and [Lean 4.19.0](https://github.com/leanprover/lean4/releases/tag/v4.19.0) including Lake. With [elan](https://github.com/leanprover/elan) installed, `elan toolchain install leanprover/lean4:v4.19.0` supplies the toolchain. Run from the repository root with network access to GitHub for the nine pinned dependencies. A 16 GiB Linux machine is suitable. Allow time for a full source build.
+Use Linux with Bash, Git, GNU coreutils, Python 3.10 or newer and [Lean 4.37.0](https://github.com/leanprover/lean4/releases/tag/v4.37.0) including Lake. With [elan](https://github.com/leanprover/elan) installed, `elan toolchain install leanprover/lean4:v4.37.0` supplies the toolchain. Run from the repository root with network access to GitHub for the nine pinned dependencies and to the Mathlib cache for their build artifacts. A 16 GiB Linux machine is suitable. Allow time for a full source build.
 
 ```bash
-./verify.sh
+env -u CI ./verify.sh
 ```
 
 The script first checks [SHA256SUMS](SHA256SUMS). It then fetches the [locked dependencies](lean/lake-manifest.json), builds from source in a fresh temporary directory, checks theorem statements and axioms, and replays the proof dependencies in an empty Lean environment. The replay runs in a separate process using the same Lean kernel implementation. The script compares the results with the checked-in receipts and removes its temporary files. A successful run ends with
 
 ```text
-Kernel replay from an empty environment, 12549 declarations
-verified H28.halving_lines_28  axioms #[propext, Quot.sound, Classical.choice]
+Kernel replay from an empty environment, 15474 declarations
+verified H28.halving_lines_28  axioms #[propext, Classical.choice, Quot.sound]
 PASS  Clean build, theorem statements, axioms, proof routes and replay all match.
 ```
 
