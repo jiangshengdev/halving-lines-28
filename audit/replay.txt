@@ -1,4 +1,4 @@
-Kernel replay from an empty environment, 15474 declarations
+Kernel replay from an empty environment, 15479 declarations
 verified H28.distinct  axioms #[]
 verified H28.certified  axioms #[propext, Quot.sound, Classical.choice]
 verified H28.Motion.cuts_exist  axioms #[propext, Quot.sound, Classical.choice]

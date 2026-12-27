@@ -123,15 +123,9 @@ def main():
                           for line in src.read_text().splitlines()
                           if line.startswith("public import Mathlib.")})
         run(["lake", "exe", "cache", "get", *imports], check=True, cwd=work)
-        # Avoid elaborating two large certificate modules simultaneously.
-        for suffix in ("Finite.P799", "Finite.P979", "Finite.P997", "Finite.P889",
-                       "Finite.P898", "Finite.P988", "Finite.Terminal", "Finite.Occupancy",
-                       "Finite.Reasons", "Join.J799", "Join.J889", "Join.J889a", "Join.J889b",
-                       "Join.J889c"):
-            run(["lake", "build", "H28." + suffix], check=True, cwd=work,
-                env=dict(os.environ, LEAN_NUM_THREADS="1"))
         run(["lake", "build", "H28", "Challenge", "Solution"], check=True, cwd=work)
-        for source in [work / "H28.lean", *(work / "H28").rglob("*.lean")]:
+        for source in [work / "H28.lean", work / "Challenge.lean", work / "Solution.lean",
+                       *(work / "H28").rglob("*.lean")]:
             obj = work / ".lake/build/lib/lean" / source.relative_to(work).with_suffix(".olean")
             if not obj.is_file():
                 raise ValueError(f"Module did not build: {source.name}")

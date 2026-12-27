@@ -64,44 +64,52 @@ theorem get_add {x y r : Nat}
     rw [← get_succ, ← get_succ]
     exact h (i+1) (Nat.succ_lt_succ hi)
 
+/-- Repeat the low block by doubling. This avoids long division on
+multi-megabit numerals in independent kernel implementations. -/
+def spread (p b n : Nat) : Nat :=
+  if _h : n = 0 then 0 else
+    let half := spread p b (n/2)
+    let both := half + (half <<< (8 * (p * (n/2))))
+    if n % 2 = 0 then both else b + (both <<< (8*p))
+termination_by n
+decreasing_by omega
+
+private def copies (p b : Nat) : Nat → Nat
+  | 0 => 0
+  | n+1 => b + 256^p * copies p b n
+
+private theorem copies_add (p b n m : Nat) :
+    copies p b (n+m) = copies p b n + 256^(p*n) * copies p b m := by
+  induction n with
+  | zero => simp [copies]
+  | succ n ih =>
+    rw [Nat.succ_add, copies, copies, ih, Nat.mul_add, Nat.add_assoc, Nat.mul_succ,
+      Nat.add_comm (p*n) p, Nat.pow_add, Nat.mul_assoc]
+
+private theorem shl_bytes (b p : Nat) : b <<< (8*p) = 256^p * b := by
+  rw [Nat.shiftLeft_eq, Nat.pow_mul, Nat.mul_comm]
+
+private theorem spread_eq (p b n : Nat) : spread p b n = copies p b n := by
+  induction n using Nat.strongRecOn with
+  | ind n ih =>
+    rw [spread]
+    split
+    · subst n; rfl
+    · dsimp only
+      rw [ih (n/2) (by omega), shl_bytes, ← copies_add]
+      split
+      · exact congrArg (copies p b) (by omega)
+      · rw [shl_bytes]
+        exact (congrArg (copies p b) (show n/2+n/2+1 = n by omega))
+
 /-- Repeat a block of `p` bytes `n` times. Extra high digits are ignored. -/
 def tile (p n block : Nat) : Nat :=
-  (block % 256^p) * ((256^(p*n)-1)/(256^p-1))
+  spread p (block &&& (2^(8*p)-1)) n
 
-private theorem geom (B n : Nat) (h : 1 < B) :
-    (B-1)*((B^n-1)/(B-1)) = B^n-1 := by
-  apply Nat.mul_div_cancel'
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    obtain ⟨q,hq⟩ := ih
-    refine ⟨1 + B*q, ?_⟩
-    have hpos : 0 < B^n := Nat.pow_pos (by omega)
-    rw [Nat.pow_succ, Nat.mul_add, Nat.mul_one, Nat.mul_left_comm (B-1) B q, ← hq,
-      Nat.mul_sub, Nat.mul_one, Nat.mul_comm (B^n)]
-    have hle : B ≤ B*B^n := Nat.le_mul_of_pos_right B hpos
-    omega
-
-private theorem geom_succ (B n : Nat) (h : 1 < B) :
-    (B^(n+1)-1)/(B-1) = 1 + B*((B^n-1)/(B-1)) := by
-  apply Nat.eq_of_mul_eq_mul_left (show 0 < B-1 by omega)
-  rw [geom B (n+1) h, Nat.mul_add, Nat.mul_one, Nat.mul_left_comm (B-1) B,
-    geom B n h, Nat.pow_succ, Nat.mul_sub, Nat.mul_one, Nat.mul_comm (B^n)]
-  have hle : B ≤ B*B^n := Nat.le_mul_of_pos_right B (Nat.pow_pos (by omega))
-  omega
-
-theorem tile_succ (p n b : Nat) (hp : 0 < p) :
+theorem tile_succ (p n b : Nat) (_hp : 0 < p) :
     tile p (n+1) b = b % 256^p + 256^p * tile p n b := by
-  have hb : 1 < 256^p := by
-    cases p with
-    | zero => omega
-    | succ p =>
-      rw [Nat.pow_succ]
-      have : 0 < 256^p := Nat.pow_pos (by decide)
-      omega
   unfold tile
-  rw [Nat.pow_mul, Nat.pow_mul, geom_succ _ _ hb, Nat.mul_add, Nat.mul_one,
-    Nat.mul_left_comm (b % 256^p) (256^p)]
+  rw [Nat.and_two_pow_sub_one_eq_mod, Nat.pow_mul, spread_eq, spread_eq, copies]
 
 theorem get_mod {p r : Nat} (b : Nat) (h : r < p) :
     get (b % 256^p) r = get b r := by

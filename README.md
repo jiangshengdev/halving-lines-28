@@ -12,7 +12,8 @@ This **AI-assisted research preprint** and its Lean 4 formalization are publicly
 
 The [original source](https://github.com/jiangshengdev/halving-lines-28/tree/4fa7f19ef01f54652182fbde4fc8e8e482bf5dfb)
 and [original verification](https://github.com/jiangshengdev/halving-lines-28/actions/runs/52104246458)
-use Lean 4.19.0. The published [Hexagon preprint by Jiang Sheng](https://hexagonmath.org/2612.09142v1)
+use Lean 4.19.0. The CI head `2018fe60726fe1eb0676f0513822b23e86495f3d`
+adds only the workflow file to that source snapshot. The published [Hexagon preprint by Jiang Sheng](https://hexagonmath.org/2612.09142v1)
 describes the AI contribution and lack of independent human verification.
 The entire Lean development now uses the module system. The 100 binary
 tables are unchanged. To limit the cost of decimal conversion during export,
@@ -25,6 +26,12 @@ the comparison target. [Solution](lean/Solution.lean) imports the full proof
 of the result and applies it at the same type. For local comparison, start
 from a fresh checkout on Linux with bubblewrap and run
 `cd lean && lake comparator --config comparator.json`.
+For comparison from exports, use [the local check script](lean/tools/compare-exports.sh)
+on a trusted checkout. It builds the project, exports the selected declaration
+and runs Comparator with its built-in sandbox. It also checks the Solution
+in con-ron and NanoDa. The negative controls change 63 to 64, supply a
+deliberate hole in place of the proof, and clear one table in a temporary
+copy. In that copy Lean proves the relevant Boolean check returns false.
 Palomar requires a separate full mechanical workflow before intake.
 
 ## What Lean proves
@@ -54,7 +61,7 @@ env -u CI ./verify.sh
 The script first checks [SHA256SUMS](SHA256SUMS). It then fetches the [locked dependencies](lean/lake-manifest.json), builds from source in a fresh temporary directory, checks theorem statements and axioms, and replays the proof dependencies in an empty Lean environment. The replay runs in a separate process using the same Lean kernel implementation. The script compares the results with the checked-in receipts and removes its temporary files. A successful run ends with
 
 ```text
-Kernel replay from an empty environment, 15474 declarations
+Kernel replay from an empty environment, 15479 declarations
 verified H28.halving_lines_28  axioms #[propext, Classical.choice, Quot.sound]
 PASS  Clean build, theorem statements, axioms, proof routes and replay all match.
 ```
