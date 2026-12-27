@@ -1,0 +1,60 @@
+name: Halving lines on 28 points — clean Lean verification
+
+on:
+  push:
+    branches: ["ci/h28-reproduce"]
+    paths: [".github/workflows/verify-h28.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  full-source-kernel-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      PROOF_COMMIT: "4fa7f19ef01f54652182fbde4fc8e8e482bf5dfb"
+      LEAN_SHA256: "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe"
+    steps:
+      - name: Fetch exact published proof snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/h28-proof"
+          git -C "$RUNNER_TEMP/h28-proof" remote add origin https://github.com/jiangshengdev/halving-lines-28.git
+          git -C "$RUNNER_TEMP/h28-proof" fetch --no-tags --depth=1 origin "$PROOF_COMMIT"
+          git -C "$RUNNER_TEMP/h28-proof" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/h28-proof" rev-parse HEAD)" = "$PROOF_COMMIT"
+          git -C "$RUNNER_TEMP/h28-proof" show --no-patch --format=fuller HEAD
+          df -h "$RUNNER_TEMP"
+          free -h
+
+      - name: Install exact Lean 4.19.0 release
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.19.0-linux.tar.zst"
+          curl --fail --silent --show-error --location --retry 2 --proto '=https' \
+            https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst \
+            --output "$archive"
+          echo "$LEAN_SHA256  $archive" | sha256sum --check --strict
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+
+      - name: Verify source hashes, rebuild and replay Lean kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lake --version
+          cd "$RUNNER_TEMP/h28-proof"
+          ./verify.sh
+
+      - name: Report runner resources
+        if: always()
+        shell: bash
+        run: |
+          df -h "$RUNNER_TEMP"
+          free -h
