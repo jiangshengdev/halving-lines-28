@@ -1,6 +1,6 @@
 # The maximum number of halving lines on 28 points
 
-**Palomar candidate** · Lean 4.37.0
+Lean 4.37.0 · Mathlib `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`
 
 **h(28) = 63.** Given 28 points in the real plane with no three collinear, at most 63 distinct lines have 13 points in each open half-plane. The [integer configuration](lean/H28/Certificate.lean) attains this bound.
 
@@ -8,7 +8,7 @@
 
 This **AI-assisted research preprint** and its Lean 4 formalization are publicly available. OpenAI Codex developed most of the proof and formalization under Jiang Sheng’s direction. The human submitter has not independently verified the full proof. Claude and Gemini independently reviewed the computational proof. The preprint has not undergone human peer review. See [contributions, citation and reuse](CONTRIBUTIONS.md) for the scope of these checks and the project’s attribution policy.
 
-## What changed in this branch
+## Migration to Lean 4.37.0
 
 The [original source](https://github.com/jiangshengdev/halving-lines-28/tree/4fa7f19ef01f54652182fbde4fc8e8e482bf5dfb)
 and [original verification](https://github.com/jiangshengdev/halving-lines-28/actions/runs/52104246458)
@@ -32,7 +32,7 @@ and runs Comparator with its built-in sandbox. It also checks the Solution
 in con-ron and NanoDa. The negative controls change 63 to 64, supply a
 deliberate hole in place of the proof, and clear one table in a temporary
 copy. In that copy Lean proves the relevant Boolean check returns false.
-Palomar requires a separate full mechanical workflow before intake.
+The [Palomar preflight](https://github.com/jiangshengdev/halving-lines-28/actions/runs/52189005384) ran on the [frozen proof snapshot](https://github.com/jiangshengdev/halving-lines-28/tree/0142fc7493bbbba475e6475d66f8d9d518290e05). The regular workflow below runs independently of Palomar.
 
 ## What Lean proves
 
@@ -55,8 +55,10 @@ The two certificate checks share the sweep, deletion argument, bounds on group s
 Use Linux with Bash, Git, GNU coreutils, Python 3.10 or newer and [Lean 4.37.0](https://github.com/leanprover/lean4/releases/tag/v4.37.0) including Lake. With [elan](https://github.com/leanprover/elan) installed, `elan toolchain install leanprover/lean4:v4.37.0` supplies the toolchain. Run from the repository root with network access to GitHub for the nine pinned dependencies and to the Mathlib cache for their build artifacts. A 16 GiB Linux machine is suitable. Allow time for a full source build.
 
 ```bash
-env -u CI ./verify.sh
+./verify.sh
 ```
+
+The [regular GitHub Actions workflow](.github/workflows/verify-h28.yml) checks the triggering revision on pushes to main and the upgrade branch, pull requests to main and manual runs. It verifies the Linux toolchain archive by SHA-256 and also runs certificate regeneration. It uses no GitHub Actions build cache. The verifier requests the pinned Mathlib dependency artifacts with `lake exe cache get`. It unsets `CI` internally because Mathlib’s `says` tactic checks for the presence of that variable. This keeps local and hosted checks in the same elaboration environment.
 
 The script first checks [SHA256SUMS](SHA256SUMS). It then fetches the [locked dependencies](lean/lake-manifest.json), builds from source in a fresh temporary directory, checks theorem statements and axioms, and replays the proof dependencies in an empty Lean environment. The replay runs in a separate process using the same Lean kernel implementation. The script compares the results with the checked-in receipts and removes its temporary files. A successful run ends with
 

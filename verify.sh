@@ -8,4 +8,6 @@ if [[ $# != 0 ]]; then
 fi
 sha256sum --check --strict --quiet SHA256SUMS
 echo "Release file hashes match."
+# Match the audit environment even on GitHub Actions (Mathlib Tactic.Says).
+unset CI
 exec python3 -I -B -S lean/tools/verify.py
