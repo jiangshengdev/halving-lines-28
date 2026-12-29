@@ -4,7 +4,11 @@ Lean 4.37.0 · Mathlib `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`
 
 **h(28) = 63.** Given 28 points in the real plane with no three collinear, at most 63 distinct lines have 13 points in each open half-plane. The [integer configuration](lean/H28/Certificate.lean) attains this bound.
 
-[Read the A4 repository edition](preprint/halving-lines.pdf) · [View its source](preprint/halving-lines.tex) · [AMS template and earlier edition](preprint/README.md) · [Hexagon v1](https://hexagonmath.org/2612.09142v1) · [Inspect the exact theorem](lean/H28/Plane.lean) · [Review the kernel audit](audit/README.md)
+[Hexagon v2](https://hexagonmath.org/2612.09142v2) · [Official PDF](https://hexagonmath.org/pdf/2612.09142v2) · [Official source](https://hexagonmath.org/src/2612.09142v2) · [Earlier Hexagon v1](https://hexagonmath.org/2612.09142v1)
+
+Hexagon published [Jiang Sheng](https://orcid.org/0009-0006-4414-2264)’s preprint as version 2 on 29 December 2026. The [author-compiled A4 PDF](preprint/halving-lines.pdf) and [LaTeX source](preprint/halving-lines.tex) retain the manuscript’s original project byline. The official PDF also carries Hexagon’s publication stamp.
+
+[AMS template and earlier edition](preprint/README.md) · [Inspect the exact theorem](lean/H28/Plane.lean) · [Review the kernel audit](audit/README.md)
 
 This **AI-assisted research preprint** and its Lean 4 formalization are publicly available. OpenAI Codex developed most of the proof and formalization under Jiang Sheng’s direction. The human submitter has not independently verified the full proof. Claude and Gemini independently reviewed the computational proof. The preprint has not undergone human peer review. See [contributions, citation and reuse](CONTRIBUTIONS.md) for the scope of these checks and the project’s attribution policy.
 
@@ -13,7 +17,7 @@ This **AI-assisted research preprint** and its Lean 4 formalization are publicly
 The [original source](https://github.com/jiangshengdev/halving-lines-28/tree/4fa7f19ef01f54652182fbde4fc8e8e482bf5dfb)
 and [original verification](https://github.com/jiangshengdev/halving-lines-28/actions/runs/52104246458)
 use Lean 4.19.0. The CI head `2018fe60726fe1eb0676f0513822b23e86495f3d`
-adds only the workflow file to that source snapshot. The published [Hexagon preprint by Jiang Sheng](https://hexagonmath.org/2612.09142v1)
+adds only the workflow file to that source snapshot. The original [Hexagon v1 preprint by Jiang Sheng](https://hexagonmath.org/2612.09142v1)
 describes the AI contribution and lack of independent human verification.
 The entire Lean development now uses the module system. The 100 binary
 tables are unchanged. To limit the cost of decimal conversion during export,
@@ -76,4 +80,8 @@ PASS  Clean build, theorem statements, axioms, proof routes and replay all match
 | `python3 -I -B -S lean/tools/check_regeneration.py` | All 113 generated proof and certificate files agree byte for byte |
 | `./preprint/build.sh --check` | The rebuilt PDF is identical in the [documented typesetting environment](preprint/README.md) |
 
-The [verification notes](audit/README.md) explain the trust boundary, all 201 theorem roots and the 75,136 finite cases. The [citation file](CITATION.cff) uses project-level attribution. The [MIT License](LICENSE) applies to the H28 formalization code and certificates as detailed in [Reuse](CONTRIBUTIONS.md#reuse). The paper remains under CC BY 4.0.
+The [verification notes](audit/README.md) explain the trust boundary, all 201 theorem roots and the 75,136 finite cases.
+
+## Citation and reuse
+
+The [preferred citation](CITATION.cff) credits **Jiang Sheng** for the [Hexagon v2 paper](https://hexagonmath.org/2612.09142v2), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cite the proof separately under **Halving Lines on 28 Points** and include the exact Git commit you used. The [citation guide](CONTRIBUTIONS.md#how-to-cite-this-result) distinguishes the historical software release from the current Lean 4.37.0 proof. The [MIT License](LICENSE) covers the formalization code and certificates in this branch as detailed in [Reuse](CONTRIBUTIONS.md#reuse).

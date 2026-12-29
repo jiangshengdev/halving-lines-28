@@ -1,8 +1,10 @@
 # The maximum number of halving lines on 28 points
 
-[Read the seven-page A4 edition](halving-lines.pdf) · [LaTeX source](halving-lines.tex) · [Reusable AMS template](amsart-template.tex)
+[Hexagon v2 record](https://hexagonmath.org/2612.09142v2) · [Official stamped PDF](https://hexagonmath.org/pdf/2612.09142v2) · [Official source](https://hexagonmath.org/src/2612.09142v2)
 
-This repository edition changes the typesetting of the 23 December 2026 manuscript. It preserves the mathematical text, references, project byline **Halving Lines on 28 Points** and AI disclosures. The [published Hexagon v1 record](https://hexagonmath.org/2612.09142v1) identifies Jiang Sheng. This layout change leaves that record and its [official PDF](https://hexagonmath.org/pdf/2612.09142v1) unchanged.
+Hexagon published version 2 of [Jiang Sheng](https://orcid.org/0009-0006-4414-2264)’s preprint on 29 December 2026. The [Hexagon v1 record](https://hexagonmath.org/2612.09142v1) and [v1 PDF](https://hexagonmath.org/pdf/2612.09142v1) remain available for historical reference.
+
+The [seven-page A4 PDF](halving-lines.pdf) is the author’s local compilation of the [repository source](halving-lines.tex) without the Hexagon stamp. It retains the 23 December 2026 manuscript’s **Halving Lines on 28 Points** byline, “Version 1” label, mathematical text, references and AI disclosures. For the publication date, version and author, use the Hexagon record above. The [AMS template](amsart-template.tex) is available separately.
 
 The [earlier repository edition](https://github.com/jiangshengdev/halving-lines-28/tree/0142fc7493bbbba475e6475d66f8d9d518290e05/preprint) preserves the original [PDF](https://github.com/jiangshengdev/halving-lines-28/blob/0142fc7493bbbba475e6475d66f8d9d518290e05/preprint/halving-lines.pdf), [TeX source](https://github.com/jiangshengdev/halving-lines-28/blob/0142fc7493bbbba475e6475d66f8d9d518290e05/preprint/halving-lines.tex), figure script and build instructions. The paper is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [contributions and reuse](../CONTRIBUTIONS.md) for attribution, review scope and the separate license for the proof. The preprint has not undergone human peer review.
 

@@ -4,10 +4,10 @@
 
 Jiang Sheng directed the research and is responsible for the H28
 formalization. The original repository used the collective project name
-**Halving Lines on 28 Points**. The [published preprint](https://hexagonmath.org/2612.09142v1)
-identifies Jiang Sheng and discloses that the human submitter cannot
-independently verify the entire argument. The formalization relies on
-Lean kernel verification and AI review.
+**Halving Lines on 28 Points**. Both [Hexagon v1](https://hexagonmath.org/2612.09142v1)
+and [Hexagon v2](https://hexagonmath.org/2612.09142v2) identify Jiang Sheng as the
+paper’s author. The human submitter cannot independently verify the entire
+argument. The formalization relies on Lean kernel verification and AI review.
 
 - **OpenAI Codex** developed most of the mathematical argument and Lean formalization, wrote certificate generators, ran reproducibility checks and helped prepare the English preprint. Codex also ported the Lean development and prepared the Palomar comparison files.
 - **Claude and Gemini** independently reviewed the computational proof. Their reviews concerned the mathematical reduction and finite computation.
@@ -18,9 +18,17 @@ The [kernel audit](audit/README.md) replays the formal proofs in a separate run 
 
 ## How to cite this result
 
-> Halving Lines on 28 Points. *The maximum number of halving lines on 28 points*. AI-assisted research preprint and Lean 4 formalization, version 1, 23 December 2026. Theorem H28.halving_lines_28. https://github.com/jiangshengdev/halving-lines-28
+### Paper
 
-Use [CITATION.cff](CITATION.cff) for machine-readable metadata. For reproducibility, include the commit hash or the SHA-256 digest of the snapshot's checksum manifest. The command below prints that digest.
+> [Jiang Sheng](https://orcid.org/0009-0006-4414-2264). *The maximum number of halving lines on 28 points*. Hexagon preprint [2612.09142v2](https://hexagonmath.org/2612.09142v2), 29 December 2026.
+
+The `preferred-citation` entry in [CITATION.cff](CITATION.cff) records Jiang as the family name and Sheng as the given name. Use the versioned Hexagon identifier and URL. No DOI has been assigned.
+
+### Proof software
+
+Credit **Halving Lines on 28 Points** for the Lean formalization of `H28.halving_lines_28`. Include the exact commit used to reproduce the result. For example, the [Lean 4.37.0 proof snapshot](https://github.com/jiangshengdev/halving-lines-28/tree/0142fc7493bbbba475e6475d66f8d9d518290e05) is commit `0142fc7493bbbba475e6475d66f8d9d518290e05`.
+
+The top-level software version and date in [CITATION.cff](CITATION.cff) identify the [original Lean 4.19.0 software release](https://github.com/jiangshengdev/halving-lines-28/tree/4fa7f19ef01f54652182fbde4fc8e8e482bf5dfb), version 1 of 23 December 2026. The paper has its own version history. You can also record the SHA-256 digest of the checksum manifest from your checkout.
 
 ~~~bash
 sha256sum SHA256SUMS

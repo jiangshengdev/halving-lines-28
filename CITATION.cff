@@ -1,12 +1,32 @@
 cff-version: 1.2.0
 type: software
-message: "Please cite the AI-assisted research preprint and Lean 4 formalization using the project name. Include the commit hash or the SHA-256 digest of SHA256SUMS to identify the snapshot."
+message: "Please cite the paper and the exact reproducible proof snapshot separately. Use the preferred citation for Jiang Sheng's paper. For the proof, credit Halving Lines on 28 Points and include the Git commit you used."
 title: "The maximum number of halving lines on 28 points"
 authors:
   - name: "Halving Lines on 28 Points"
+# The version and release date identify the original software snapshot.
 version: "1"
 date-released: '2026-12-23'
+# The software license covers the current branch as described in CONTRIBUTIONS.md.
+license: MIT
 repository-code: "https://github.com/jiangshengdev/halving-lines-28"
+preferred-citation:
+  type: generic
+  status: preprint
+  title: "The maximum number of halving lines on 28 points"
+  authors:
+    - family-names: Jiang
+      given-names: Sheng
+      orcid: "https://orcid.org/0009-0006-4414-2264"
+  year: 2026
+  month: 12
+  date-published: '2026-12-29'
+  version: '2'
+  identifiers:
+    - type: other
+      value: 'hexagon:2612.09142v2'
+  url: "https://hexagonmath.org/2612.09142v2"
+  license: CC-BY-4.0
 abstract: "The maximum number of distinct lines that divide 28 real planar points in general position into two open half-planes of 13 points each is 63. The accompanying Lean 4 proof verifies attainment, the universal upper bound and the finite exclusion. The AI-assisted research preprint and formalization are publicly available. The preprint has not undergone human peer review."
 keywords:
   - discrete geometry
