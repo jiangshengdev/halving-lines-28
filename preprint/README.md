@@ -1,15 +1,27 @@
-# Building the preprint
+# The maximum number of halving lines on 28 points
 
-The [seven-page preprint](halving-lines.pdf) presents the argument in English. The project **Halving Lines on 28 Points** makes version 1, dated 23 December 2026, publicly available with the [Lean 4 formalization](../lean/H28/Plane.lean). The [LaTeX source](halving-lines.tex) contains the exposition, tables and references. The [figure script](figure.py) reads the integer coordinates from [Certificate.lean](../lean/H28/Certificate.lean), checks the orbit construction and all pair counts, and draws one of the halving lines.
+[Read the seven-page A4 edition](halving-lines.pdf) · [LaTeX source](halving-lines.tex) · [Reusable AMS template](amsart-template.tex)
 
-From the repository root, run
+This repository edition changes the typesetting of the 23 December 2026 manuscript. It preserves the mathematical text, references, project byline **Halving Lines on 28 Points** and AI disclosures. The [published Hexagon v1 record](https://hexagonmath.org/2612.09142v1) identifies Jiang Sheng. This layout change leaves that record and its [official PDF](https://hexagonmath.org/pdf/2612.09142v1) unchanged.
+
+The [earlier repository edition](https://github.com/jiangshengdev/halving-lines-28/tree/0142fc7493bbbba475e6475d66f8d9d518290e05/preprint) preserves the original [PDF](https://github.com/jiangshengdev/halving-lines-28/blob/0142fc7493bbbba475e6475d66f8d9d518290e05/preprint/halving-lines.pdf), [TeX source](https://github.com/jiangshengdev/halving-lines-28/blob/0142fc7493bbbba475e6475d66f8d9d518290e05/preprint/halving-lines.tex), figure script and build instructions. The paper is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [contributions and reuse](../CONTRIBUTIONS.md) for attribution, review scope and the separate license for the proof. The preprint has not undergone human peer review.
+
+## Build and compare
+
+Run from the repository root with Python, ReportLab and pdfLaTeX installed.
 
 ```bash
 ./preprint/build.sh --check
 ```
 
-The script typesets in a temporary directory and compares the resulting PDF byte for byte. To rebuild the included PDF after editing the source, run `./preprint/build.sh` without the flag.
+The [figure script](figure.py) reads the integer coordinates from [Certificate.lean](../lean/H28/Certificate.lean), checks the orbit, all 3,276 triples and all 378 pairs, then draws a halving line in grayscale. The build script typesets in a temporary directory and compares the output byte for byte with the checked-in PDF. To regenerate the repository PDF after editing its source, run `./preprint/build.sh` without the flag. These commands do not run the Lean verification. The [checksum manifest](../SHA256SUMS) covers the source files and PDF.
 
-The reference build used Python 3.12, ReportLab 4.4.9 and pdfTeX 3.141592653-2.6-1.40.26 from TeX Live 2025/dev on Linux. It uses Latin Modern, Palatino-compatible math fonts, Helvetica-compatible text fonts, microtype, booktabs, titlesec, xcolor, fancyhdr, graphics and hyperref. A full TeX Live installation provides the LaTeX packages. Install ReportLab into the Python environment used by the script, for example with `python3 -m pip install reportlab==4.4.9` in a virtual environment.
+The reference build used Python 3.12, ReportLab 4.4.9 and pdfTeX 3.141592653-2.6-1.40.26 from TeX Live 2025/dev on Linux. Install ReportLab with `python3 -m pip install reportlab==4.4.9` in the Python environment used by the script. A full TeX Live installation supplies the required packages. Other TeX, library or font versions can change the PDF bytes.
 
-Other TeX or font versions can change PDF bytes. Typesetting is separate from checking the Lean proof. The preprint has not undergone human peer review.
+## Reuse the layout
+
+Copy [amsart-template.tex](amsart-template.tex) into a new working directory. Set both the PDF metadata and the visible title, byline and date. Preserve the paper's own disclosures, acknowledgments, references and license. Put paper-specific mathematical macros in the preamble and the manuscript after the title block. The [complete article](halving-lines.tex) shows the layout in use and compiles independently of the template file.
+
+- Use `amsart` at 11 pt in one column with `\usepackage[a4paper,margin=1in]{geometry}`. The text area is 159.2 × 246.2 mm.
+- Keep the standard AMS paragraph and display spacing. Use Latin Modern, black text, grayscale figures and unshaded tables.
+- Set `\pagestyle{plain}` in the preamble and `\thispagestyle{plain}` after `\maketitle` for a title-page byline and centered page numbers without running heads.

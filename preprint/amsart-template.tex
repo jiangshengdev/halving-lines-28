@@ -1,0 +1,42 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\usepackage{amssymb,graphicx,booktabs,array,microtype}
+\usepackage[pdfencoding=auto,hidelinks]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdftitle={Article title},
+  pdfauthor={Author or project name},
+  pdfsubject={Article description},
+  pdfcreator={LaTeX},pdfproducer={pdfTeX}}
+\pagestyle{plain}
+\setcounter{secnumdepth}{1}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\newcommand{\lead}[1]{\noindent\textbf{#1}\enspace}
+\newcommand{\name}[1]{{\fontsize{8.7}{10.5}\selectfont\texttt{#1}}}
+\newcommand{\Guide}[1]{\par\smallskip\noindent{\small\raggedright\textit{Lean}\enspace #1\par}}
+% Supply this paper's own metadata and disclosures.
+\title{Article title}
+\author{Author or project name}
+\date{Manuscript date}
+% \thanks{Publication details or acknowledgments.}
+% \dedicatory{First-page disclosure}
+\begin{document}
+\begin{abstract}
+Article abstract.
+\end{abstract}
+\maketitle
+\thispagestyle{plain}
+
+% Insert the article body and references here.
+\end{document}

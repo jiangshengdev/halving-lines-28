@@ -4,8 +4,10 @@ from itertools import combinations
 from pathlib import Path
 from sys import argv
 
-from reportlab.lib.colors import HexColor
 from reportlab.pdfgen.canvas import Canvas
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+pdfmetrics.registerFont(TTFont('EmptyFont', 'Vera.ttf'))
 
 
 def determinant(a, b, c):
@@ -30,7 +32,7 @@ def read_points():
 
 
 def draw(dest, points):
-    page = Canvas(dest, pagesize=(220,220), invariant=1, pageCompression=1)
+    page = Canvas(dest, pagesize=(220,220), initialFontName="EmptyFont", invariant=1, pageCompression=1)
     page.setTitle("One halving line through two of the 28 points")
     page.setAuthor("Halving Lines on 28 Points")
     page.translate(96,124)
@@ -45,24 +47,24 @@ def draw(dest, points):
         poly.lineTo(line(top), top)
         poly.lineTo(line(bottom), bottom)
         poly.close()
-        page.setFillColor(HexColor(color))
+        page.setFillGray(color)
         page.drawPath(poly, stroke=0, fill=1)
-    region(left, "#f7efe5")
-    region(right, "#e9f3f3")
-    page.setStrokeColor(HexColor("#192f42"))
+    region(left, 0.89)
+    region(right, 0.985)
+    page.setStrokeGray(0)
     page.setLineWidth(0.5)
     page.line(line(bottom), bottom, line(top), top)
     for x,y in points:
         side = 17*x+12*y+222
         if side == 0:
-            page.setFillColor(HexColor("#ffffff"))
+            page.setFillGray(1)
             page.setLineWidth(0.82)
             page.circle(x, y, 1.58, stroke=1, fill=1)
         elif side > 0:
-            page.setFillColor(HexColor("#006967"))
+            page.setFillGray(0)
             page.circle(x, y, 1.18, stroke=0, fill=1)
         else:
-            page.setFillColor(HexColor("#98491e"))
+            page.setFillGray(0)
             page.rect(x-0.88, y-0.88, 1.76, 1.76, stroke=0, fill=1)
     page.showPage()
     page.save()

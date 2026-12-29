@@ -4,7 +4,7 @@ Lean 4.37.0 · Mathlib `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`
 
 **h(28) = 63.** Given 28 points in the real plane with no three collinear, at most 63 distinct lines have 13 points in each open half-plane. The [integer configuration](lean/H28/Certificate.lean) attains this bound.
 
-[Read the preprint](preprint/halving-lines.pdf) · [View its source](preprint/halving-lines.tex) · [Inspect the exact theorem](lean/H28/Plane.lean) · [Review the kernel audit](audit/README.md)
+[Read the A4 repository edition](preprint/halving-lines.pdf) · [View its source](preprint/halving-lines.tex) · [AMS template and earlier edition](preprint/README.md) · [Hexagon v1](https://hexagonmath.org/2612.09142v1) · [Inspect the exact theorem](lean/H28/Plane.lean) · [Review the kernel audit](audit/README.md)
 
 This **AI-assisted research preprint** and its Lean 4 formalization are publicly available. OpenAI Codex developed most of the proof and formalization under Jiang Sheng’s direction. The human submitter has not independently verified the full proof. Claude and Gemini independently reviewed the computational proof. The preprint has not undergone human peer review. See [contributions, citation and reuse](CONTRIBUTIONS.md) for the scope of these checks and the project’s attribution policy.
 

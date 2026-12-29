@@ -1,11 +1,15 @@
-% Compile using preprint/build.sh. The diagram is derived from the integer witness.
-\documentclass[11pt,a4paper]{article}
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=1in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,lmodern,mathpazo}
-\usepackage[scaled=.92]{helvet}
-\usepackage{microtype,graphicx,booktabs,array,fancyhdr,titlesec}
-\usepackage[table]{xcolor}
-\usepackage[left=23mm,right=23mm,top=24mm,bottom=23mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{lmodern}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\usepackage{amssymb,graphicx,booktabs,array,microtype}
 \usepackage[pdfencoding=auto,hidelinks]{hyperref}
 \pdfinfoomitdate=1
 \pdftrailerid{}
@@ -14,55 +18,33 @@
   pdfauthor={Halving Lines on 28 Points},
   pdfsubject={AI-assisted research preprint and Lean 4 formalization, version 1, 23 December 2026. No human peer review.},
   pdfcreator={LaTeX},pdfproducer={pdfTeX}}
-\definecolor{navy}{HTML}{122E42}
-\definecolor{teal}{HTML}{006866}
-\definecolor{soft}{HTML}{EAF3F3}
-\definecolor{slate}{HTML}{3F5662}
-\definecolor{ruleline}{HTML}{BFCED3}
-\definecolor{body}{HTML}{182A36}
-\color{body}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\color{teal}\footnotesize\sffamily\bfseries DISCRETE GEOMETRY}
-\fancyhead[R]{\color{slate}\footnotesize\sffamily HALVING LINES ON 28 POINTS}
-\fancyfoot[L]{\color{slate}\footnotesize\sffamily Research preprint \enspace / \enspace Version 1 \enspace / \enspace 23 December 2026}
-\fancyfoot[R]{\color{navy}\sffamily\bfseries\thepage}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{ruleline}\leaders\hrule height .4pt\hfill}}
-\titleformat{\section}{\Large\sffamily\bfseries\color{navy}}{\textcolor{teal}{\thesection}}{.65em}{}
-\titlespacing*{\section}{0pt}{8pt}{6pt}
-\titleformat{\subsection}{\large\sffamily\bfseries\color{teal}}{}{0em}{}
-\titlespacing*{\subsection}{0pt}{8pt}{2pt}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt}
-\setlength{\emergencystretch}{1.5em}
-\setlength{\abovedisplayskip}{5pt}
-\setlength{\belowdisplayskip}{5pt}
-\setlength{\abovedisplayshortskip}{3pt}
-\setlength{\belowdisplayshortskip}{3pt}
+\pagestyle{plain}
+\setcounter{secnumdepth}{1}
 \raggedbottom
-\newcommand{\lead}[1]{\textbf{\color{navy}#1}\enspace}
-\newcommand{\name}[1]{\texttt{\small #1}}
+\setlength{\emergencystretch}{3em}
+\newcommand{\lead}[1]{\noindent\textbf{#1}\enspace}
+\newcommand{\name}[1]{{\fontsize{8.7}{10.5}\selectfont\texttt{#1}}}
 \newcommand{\pos}[1]{\left(#1\right)_+}
 \newcommand{\rev}{\operatorname{rev}}
 \newcommand{\tr}{\mathcal T}
-\newcommand{\Guide}[1]{\par\vfill\noindent{\small\color{slate}\sffamily\textbf{Lean}\enspace #1}\par}
-\newcommand{\newpart}{\clearpage}
+\newcommand{\Guide}[1]{\par\smallskip\noindent{\small\raggedright\textit{Lean}\enspace #1\par}}
+\title{The maximum number of halving lines\\on 28 points}
+\author{Halving Lines on 28 Points}
+\date{23 December 2026}
+\thanks{Research preprint\enspace/\enspace Version 1.}
+\dedicatory{AI-assisted research preprint\quad\(\bullet\)\quad No human peer review}
 \begin{document}
-
-{\fontsize{23}{27}\selectfont\sffamily\bfseries\color{navy}
-The maximum number of halving lines\\on 28 points\par}
-\vspace{3pt}
-{\sffamily\small\color{teal}Halving Lines on 28 Points\quad\textbullet\quad
-AI-assisted research preprint\quad\textbullet\quad No human peer review\par}
-\vspace{6pt}
-
-\lead{Abstract.} We prove that 28 points in general position in the real plane determine
+\begin{abstract}
+We prove that 28 points in general position in the real plane determine
 at most 63 halving lines, and give an integer configuration attaining this bound.
 The upper bound holds for every reduced reversal on 28 labels. Deleting three labels
 reduces a hypothetical counterexample to three arcs on 25 labels. Counting exchanges
 near the middle leaves only two triples of group sizes. A finite check then excludes
 every remaining possibility. The accompanying Lean formalization verifies the reduction
 and the certificates for this last step.
+\end{abstract}
+\maketitle
+\thispagestyle{plain}
 
 \section{From lines to adjacent exchanges}
 
@@ -75,7 +57,7 @@ Earlier work determined the exact values through
 in 2008 \cite{oeis}.
 
 \medskip
-\noindent\begin{minipage}[t]{.588\linewidth}
+\noindent\begin{minipage}[t]{.588\linewidth}\raggedright
 \vspace{0pt}
 \lead{An integer witness.} Let $R(x,y)=(-y,x-y)$ and take
 \[
@@ -94,7 +76,7 @@ Exactly 63 of the 378 pairs have 13 positive and 13 negative signs.
 \begin{minipage}[t]{.36\linewidth}
 \vspace{0pt}\centering
 \includegraphics[width=.94\linewidth]{witness.pdf}\\[-1pt]
-{\footnotesize\sffamily\color{slate}The line $17x+12y+222=0$ separates 13 squares from 13 disks.}
+{\footnotesize The line $17x+12y+222=0$ separates 13 squares from 13 disks.}
 \end{minipage}
 
 \subsection{The upper bound as a problem about orders}
@@ -111,12 +93,11 @@ A reduced reversal reverses the order by adjacent exchanges, meeting each pair o
 After omitting idle steps, it suffices to prove $H\le63$ for the number $H$ of gate 14
 exchanges in \emph{every} reduced reversal on 28 labels.
 
-{\small\color{slate}\lead{AI contributions.} OpenAI Codex helped develop the proof and Lean formalization.
+{\small\lead{AI contributions.} OpenAI Codex helped develop the proof and Lean formalization.
 Claude and Gemini independently reviewed the computational proof. No provider endorsement is implied.\par}
 
 \Guide{See \name{H28.halving\_lines\_28}, \name{Certificate}, \name{Lower}, \name{Projection}, \name{Geometry} and \name{Affine}.}
 
-\newpart
 \section{Three deletions and the four central gates}
 
 \lead{Choosing three labels.} For $n\ge5$, let $L=\binom n2$ and $m=\lfloor n/2\rfloor$.
@@ -168,7 +149,7 @@ These contributions are disjoint as $N\ge2k+1$. The labels staying in the first 
 an arc are disjoint across arcs by the reversed boundaries. Every other initial
 occupant must exit, proving the second inequality.
 
-Iteration at $(n,k)=(13,1),(16,3),(19,5),(22,7),(25,9)$ gives $9,30,63,110,172$
+Iteration at $(n,k)=(13,1),(16,3),(19,5),(22,7),(25,9)$ gives $9,30,63,\allowbreak110,172$
 as successive bounds. For $n=28$ the remaining 25 labels satisfy $q_9\ge172$,
 $g_{11}\ge8$ and $g_{11}+\cdots+g_{14}=300-q_9$. In one arc, consecutive gate 13
 exchanges require gate 12 or 14 between them to avoid repeating a pair.
@@ -179,7 +160,6 @@ $2g_{13}+g_{11}\le303-q_9\le131$, forcing
 \]
 \Guide{See \name{Marks}, \name{Trim}, \name{Deletion}, \name{Shallow} and \name{critical\_of\_large} in \name{Deep}.}
 
-\newpart
 \section{Residents, free labels and mixed exchanges}
 
 Call a label a resident of an arc if it stays in the first 11 slots throughout that
@@ -239,7 +219,6 @@ $V$ or the free label. We bound the remaining mixed events on the next page.
 \Guide{The normalization is proved in \name{Local}. The original arcs also satisfy the direction
 constraints by \name{Chain.right} and \name{Chain.left}, without moving any events.}
 
-\newpart
 \section{An analytic bound for one group}
 
 \lead{The free label.} Suppose $m=1$. Let $x$ be the initial number of $U$ labels
@@ -277,7 +256,7 @@ Define
 We claim that the group's internal band count, plus its two charges in (3)
 if $m=1$, is at most $C+mk$.
 
-\lead{Proof.} Assign each pair to its side of exchange, written $(u,v)$ in that
+\noindent\textit{Proof.}\enspace Assign each pair to its side of exchange, written $(u,v)$ in that
 side's initial order. Denote the first and second sets of ordered pairs by $M,N$.
 For a set $D$ let $r_D(u)$ and $c_D(v)$ count occurrences as first and second entry.
 If $j(v)$ is the number of group members before $v$ initially on the first side,
@@ -303,7 +282,6 @@ in that exceptional range. A column with no event satisfies (5) immediately.
 \Guide{The per-arc bound is \name{Free.mixed}. See \name{Partners}, \name{Assignment} and \name{Ordinal}
 for the two directional bounds.}
 
-\newpart
 \section{The two surviving triples of lengths}
 
 \lead{Completing the one-group bound.} Reserve the pairs of $M\setminus F$ in columns
@@ -335,7 +313,7 @@ take sorted positive triples with sum $25-m$ and largest entry at most 11.
 For $m=1$ set every $e,f$ to zero. For $m=0$ allow either all zero or a single
 one among the six entries. Rotation and reversal permit sorting.
 
-\begin{center}\small
+\begin{center}\small\setlength{\tabcolsep}{3.5pt}
 \renewcommand{\arraystretch}{1.12}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
@@ -366,7 +344,6 @@ $q$ active outsiders in front has physical gate $g=a+i+q$ or $b+i+q$.
 
 \Guide{See \name{Rows.bound}, \name{Lengths.free}, \name{Lengths.full}, \name{final\_lengths} and \name{Finite.Model}.}
 
-\newpart
 \section{Columns, occupied cells and finite certificates}
 
 In an outward reading, the number of active outsiders before any fixed local
@@ -433,7 +410,6 @@ the score, but does not insert a second copy in a set.
 \Guide{See \name{Profiles}, \name{Cells} and the \name{Finite} modules \name{Weight}, \name{Dense},
 \name{Sparse}, \name{Realize} and \name{Occupancy}.}
 
-\newpart
 \section{The final exclusion}
 
 The maximum scores in the three groups are $19,29,29$ for $(7,9,9)$
@@ -443,8 +419,8 @@ by reversing the word and complementing the labels. The formalization checks bot
 orientations and their correspondence. The nine oriented score bands reduce to the
 following six, giving 436 distinct records within their respective bands.
 
-\begin{center}
-\small\renewcommand{\arraystretch}{1.12}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
 \begin{tabular}{@{}lrr@{\qquad\qquad}lrr@{}}
 \toprule
 $(k,a,b)$ & $W$ & Records & $(k,a,b)$ & $W$ & Records\\
@@ -462,8 +438,8 @@ For each triple first test the equality in (6). Then check for a common cell on
 each arc in gate order $13,12,14$. Count only the first failure per triple.
 The loss vector is in the order of the three displayed group sizes.
 
-\begin{center}
-\small\renewcommand{\arraystretch}{1.16}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
 \begin{tabular}{@{}llrrrrr@{}}
 \toprule
 Sizes & Loss & Triples & Equality & Gate 13 & Gate 12 & Gate 14\\
@@ -474,7 +450,7 @@ $(8,8,9)$ & $(0,0,1)$ & 45\,056 & 24\,704 & 20\,318 & 34 & 0\\
 $(8,8,9)$ & $(0,1,0)$ & 14\,208 & 5\,792 & 8\,399 & 15 & 2\\
 $(8,8,9)$ & $(1,0,0)$ & 14\,208 & 5\,792 & 8\,399 & 15 & 2\\
 \midrule
-\rowcolor{soft}\textbf{Total} &&\textbf{75\,136}&\textbf{37\,440}&\textbf{37\,622}&\textbf{70}&\textbf{4}\\
+\textbf{Total} &&\textbf{75\,136}&\textbf{37\,440}&\textbf{37\,622}&\textbf{70}&\textbf{4}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -496,7 +472,6 @@ to rebuild the proofs and replay them in an empty environment. Replay is a
 separate run of the same Lean kernel implementation. The exposition and any
 question of priority remain open to independent review.
 
-\vspace{2pt}
 \begingroup
 \small
 \renewcommand{\refname}{References}
