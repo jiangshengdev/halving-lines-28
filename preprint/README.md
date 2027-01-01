@@ -4,15 +4,17 @@
 
 [Author-compiled PDF, 7 pages](halving-lines.pdf) · [Source](halving-lines.tex) · [AMS template](amsart-template.tex) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-This is the Git manuscript revision. The paper has not undergone human peer review. The mathematical results and [MIT-licensed proof snapshot](https://github.com/jiangshengdev/halving-lines-28/tree/0142fc7493bbbba475e6475d66f8d9d518290e05) are unchanged. The first two PDFs used the historical project byline **Halving Lines on 28 Points**. This revision uses the personal byline on the Hexagon record, adds the subject classification and keywords, and identifies the exact proof software. The historical software credit is unchanged.
+[Hexagon 2612.09142v3](https://hexagonmath.org/2612.09142v3) · [Stamped PDF](https://hexagonmath.org/pdf/2612.09142v3) · [Published source](https://hexagonmath.org/src/2612.09142v3)
+
+Hexagon published version 3 on 1 January 2027. The PDF in this directory is the author compilation without the platform stamp. The paper has not undergone human peer review. The mathematical results and [MIT-licensed proof snapshot](https://github.com/jiangshengdev/halving-lines-28/tree/0142fc7493bbbba475e6475d66f8d9d518290e05) are unchanged. The first two PDFs used the historical project byline **Halving Lines on 28 Points**. This revision uses the personal byline on the Hexagon record, adds the subject classification and keywords, and identifies the exact proof software. The historical software credit is unchanged.
 
 For mathematical corrections or problems reproducing the proof, [open a GitHub issue](https://github.com/jiangshengdev/halving-lines-28/issues) or email [jiangshengdev@outlook.com](mailto:jiangshengdev@outlook.com). Include the paper version and section or the proof commit, command and diagnostic. Remove private details before posting.
 
-## Published version 2
+## Previous version 2
 
 [Hexagon 2612.09142v2](https://hexagonmath.org/2612.09142v2) · [Stamped PDF](https://hexagonmath.org/pdf/2612.09142v2) · [Submitted source](https://hexagonmath.org/src/2612.09142v2) · [Archived Git edition](https://github.com/jiangshengdev/halving-lines-28/tree/40cb46900336bcd1b67393304c9093ecc60bee3a/preprint)
 
-Hexagon published v2 on 29 December 2026. The archive preserves the earlier author compilation without the platform stamp. Cite the published version and the exact proof revision separately.
+Hexagon published v2 on 29 December 2026. The archive preserves the earlier author compilation without the platform stamp. Cite version 3 and the exact proof revision separately.
 
 The [earlier v1 repository edition](https://github.com/jiangshengdev/halving-lines-28/tree/0142fc7493bbbba475e6475d66f8d9d518290e05/preprint) preserves the original [PDF](https://github.com/jiangshengdev/halving-lines-28/blob/0142fc7493bbbba475e6475d66f8d9d518290e05/preprint/halving-lines.pdf), [TeX source](https://github.com/jiangshengdev/halving-lines-28/blob/0142fc7493bbbba475e6475d66f8d9d518290e05/preprint/halving-lines.tex), figure script and build instructions. The paper is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [contributions and reuse](../CONTRIBUTIONS.md) for attribution, review scope and the separate license for the proof. The preprint has not undergone human peer review.
 

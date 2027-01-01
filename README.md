@@ -2,7 +2,7 @@
 
 **[Version 3 manuscript](preprint/halving-lines.pdf) · 1 January 2027** · [TeX and version history](preprint/README.md)
 
-This repository revision updates publication information and preserves the mathematics and [proof snapshot](https://github.com/jiangshengdev/halving-lines-28/tree/0142fc7493bbbba475e6475d66f8d9d518290e05). The preferred citation identifies the [published Hexagon v2](https://hexagonmath.org/2612.09142v2).
+This repository revision updates publication information and preserves the mathematics and [proof snapshot](https://github.com/jiangshengdev/halving-lines-28/tree/0142fc7493bbbba475e6475d66f8d9d518290e05). The preferred citation identifies the [published Hexagon v3](https://hexagonmath.org/2612.09142v3).
 
 For mathematical corrections or problems reproducing the proof, [open a GitHub issue](https://github.com/jiangshengdev/halving-lines-28/issues) or email [jiangshengdev@outlook.com](mailto:jiangshengdev@outlook.com). Include the paper version and section or the proof commit, command and diagnostic. Remove private details before posting.
 
@@ -10,9 +10,9 @@ Lean 4.37.0 · Mathlib `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`
 
 **h(28) = 63.** Given 28 points in the real plane with no three collinear, at most 63 distinct lines have 13 points in each open half-plane. The [integer configuration](lean/H28/Certificate.lean) attains this bound.
 
-[Hexagon v2](https://hexagonmath.org/2612.09142v2) · [Official PDF](https://hexagonmath.org/pdf/2612.09142v2) · [Official source](https://hexagonmath.org/src/2612.09142v2) · [Earlier Hexagon v1](https://hexagonmath.org/2612.09142v1)
+[Hexagon v3](https://hexagonmath.org/2612.09142v3) · [Official PDF](https://hexagonmath.org/pdf/2612.09142v3) · [Official source](https://hexagonmath.org/src/2612.09142v3) · [Earlier Hexagon v2](https://hexagonmath.org/2612.09142v2) · [Earlier Hexagon v1](https://hexagonmath.org/2612.09142v1)
 
-Hexagon published [Jiang Sheng](https://orcid.org/0009-0006-4414-2264)’s preprint as version 2 on 29 December 2026. The stamped v2 PDF retains the original project byline. The Git revision credits Jiang Sheng by name.
+Hexagon published [Jiang Sheng](https://orcid.org/0009-0006-4414-2264)’s preprint as version 3 on 1 January 2027. The stamped v2 PDF retains the original project byline. Version 3 credits Jiang Sheng by name.
 
 [AMS template and earlier edition](preprint/README.md) · [Inspect the exact theorem](lean/H28/Plane.lean) · [Review the kernel audit](audit/README.md)
 
@@ -90,4 +90,4 @@ The [verification notes](audit/README.md) explain the trust boundary, all 201 th
 
 ## Citation and reuse
 
-The [preferred citation](CITATION.cff) credits **Jiang Sheng** for the [Hexagon v2 paper](https://hexagonmath.org/2612.09142v2), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cite the proof separately under **Halving Lines on 28 Points** and include the exact Git commit you used. The [citation guide](CONTRIBUTIONS.md#how-to-cite-this-result) distinguishes the historical software release from the current Lean 4.37.0 proof. The [MIT License](LICENSE) covers the formalization code and certificates in this branch as detailed in [Reuse](CONTRIBUTIONS.md#reuse).
+The [preferred citation](CITATION.cff) credits **Jiang Sheng** for the [Hexagon v3 paper](https://hexagonmath.org/2612.09142v3), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cite the proof separately under **Halving Lines on 28 Points** and include the exact Git commit you used. The [citation guide](CONTRIBUTIONS.md#how-to-cite-this-result) distinguishes the historical software release from the current Lean 4.37.0 proof. The [MIT License](LICENSE) covers the formalization code and certificates in this branch as detailed in [Reuse](CONTRIBUTIONS.md#reuse).

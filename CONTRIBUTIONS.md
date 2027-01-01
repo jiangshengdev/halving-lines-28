@@ -6,8 +6,7 @@ For mathematical corrections or problems reproducing the proof, [open a GitHub i
 
 Jiang Sheng directed the research and is responsible for the H28
 formalization. The original repository used the collective project name
-**Halving Lines on 28 Points**. Both [Hexagon v1](https://hexagonmath.org/2612.09142v1)
-and [Hexagon v2](https://hexagonmath.org/2612.09142v2) identify Jiang Sheng as the
+**Halving Lines on 28 Points**. [Hexagon v1](https://hexagonmath.org/2612.09142v1), [v2](https://hexagonmath.org/2612.09142v2) and [v3](https://hexagonmath.org/2612.09142v3) identify Jiang Sheng as the
 paper’s author. The human submitter cannot independently verify the entire
 argument. The formalization relies on Lean kernel verification and AI review.
 
@@ -22,7 +21,7 @@ The [kernel audit](audit/README.md) replays the formal proofs in a separate run 
 
 ### Paper
 
-> [Jiang Sheng](https://orcid.org/0009-0006-4414-2264). *The maximum number of halving lines on 28 points*. Hexagon preprint [2612.09142v2](https://hexagonmath.org/2612.09142v2), 29 December 2026.
+> [Jiang Sheng](https://orcid.org/0009-0006-4414-2264). *The maximum number of halving lines on 28 points*. Hexagon preprint [2612.09142v3](https://hexagonmath.org/2612.09142v3), 1 January 2027.
 
 The `preferred-citation` entry in [CITATION.cff](CITATION.cff) records Jiang as the family name and Sheng as the given name. Use the versioned Hexagon identifier and URL. No DOI has been assigned.
 
