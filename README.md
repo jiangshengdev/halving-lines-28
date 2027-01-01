@@ -1,16 +1,22 @@
 # The maximum number of halving lines on 28 points
 
+**[Version 3 manuscript](preprint/halving-lines.pdf) · 1 January 2027** · [TeX and version history](preprint/README.md)
+
+This repository revision updates publication information and preserves the mathematics and [proof snapshot](https://github.com/jiangshengdev/halving-lines-28/tree/0142fc7493bbbba475e6475d66f8d9d518290e05). The preferred citation identifies the [published Hexagon v2](https://hexagonmath.org/2612.09142v2).
+
+For mathematical corrections or problems reproducing the proof, [open a GitHub issue](https://github.com/jiangshengdev/halving-lines-28/issues) or email [jiangshengdev@outlook.com](mailto:jiangshengdev@outlook.com). Include the paper version and section or the proof commit, command and diagnostic. Remove private details before posting.
+
 Lean 4.37.0 · Mathlib `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`
 
 **h(28) = 63.** Given 28 points in the real plane with no three collinear, at most 63 distinct lines have 13 points in each open half-plane. The [integer configuration](lean/H28/Certificate.lean) attains this bound.
 
 [Hexagon v2](https://hexagonmath.org/2612.09142v2) · [Official PDF](https://hexagonmath.org/pdf/2612.09142v2) · [Official source](https://hexagonmath.org/src/2612.09142v2) · [Earlier Hexagon v1](https://hexagonmath.org/2612.09142v1)
 
-Hexagon published [Jiang Sheng](https://orcid.org/0009-0006-4414-2264)’s preprint as version 2 on 29 December 2026. The [author-compiled A4 PDF](preprint/halving-lines.pdf) and [LaTeX source](preprint/halving-lines.tex) retain the manuscript’s original project byline. The official PDF also carries Hexagon’s publication stamp.
+Hexagon published [Jiang Sheng](https://orcid.org/0009-0006-4414-2264)’s preprint as version 2 on 29 December 2026. The stamped v2 PDF retains the original project byline. The Git revision credits Jiang Sheng by name.
 
 [AMS template and earlier edition](preprint/README.md) · [Inspect the exact theorem](lean/H28/Plane.lean) · [Review the kernel audit](audit/README.md)
 
-This **AI-assisted research preprint** and its Lean 4 formalization are publicly available. OpenAI Codex developed most of the proof and formalization under Jiang Sheng’s direction. The human submitter has not independently verified the full proof. Claude and Gemini independently reviewed the computational proof. The preprint has not undergone human peer review. See [contributions, citation and reuse](CONTRIBUTIONS.md) for the scope of these checks and the project’s attribution policy.
+This **AI-generated research preprint** and its Lean 4 formalization are publicly available. OpenAI Codex developed most of the proof and formalization under Jiang Sheng’s direction. The human submitter has not independently verified the full proof. Claude and Gemini independently reviewed the computational proof. The preprint has not undergone human peer review. See [contributions, citation and reuse](CONTRIBUTIONS.md) for the scope of these checks and the project’s attribution policy.
 
 ## Migration to Lean 4.37.0
 

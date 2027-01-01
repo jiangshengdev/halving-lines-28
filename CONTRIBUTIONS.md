@@ -1,5 +1,7 @@
 # Contributions, citation and reuse
 
+For mathematical corrections or problems reproducing the proof, [open a GitHub issue](https://github.com/jiangshengdev/halving-lines-28/issues) or email [jiangshengdev@outlook.com](mailto:jiangshengdev@outlook.com). Include the paper version and section or the proof commit, command and diagnostic. Remove private details before posting.
+
 ## Research and authorship
 
 Jiang Sheng directed the research and is responsible for the H28

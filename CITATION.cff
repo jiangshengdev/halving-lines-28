@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 type: software
-message: "Please cite the paper and the exact reproducible proof snapshot separately. Use the preferred citation for Jiang Sheng's paper. For the proof, credit Halving Lines on 28 Points and include the Git commit you used."
+message: "The repository manuscript is version 3. The preferred citation is for the published Hexagon version 2. Please cite the paper and the exact reproducible proof snapshot separately. Use the preferred citation for Jiang Sheng's paper. For the proof, credit Halving Lines on 28 Points and include the Git commit you used."
 title: "The maximum number of halving lines on 28 points"
 authors:
   - name: "Halving Lines on 28 Points"
@@ -17,6 +17,7 @@ preferred-citation:
   authors:
     - family-names: Jiang
       given-names: Sheng
+      email: "jiangshengdev@outlook.com"
       orcid: "https://orcid.org/0009-0006-4414-2264"
   year: 2026
   month: 12
@@ -34,3 +35,17 @@ keywords:
   - allowable sequences
   - Lean 4
   - formal verification
+references:
+  - type: generic
+    status: preprint
+    title: "The maximum number of halving lines on 28 points"
+    authors:
+      - family-names: Jiang
+        given-names: Sheng
+        orcid: "https://orcid.org/0009-0006-4414-2264"
+    version: '3'
+    year: 2027
+    month: 1
+    url: "https://github.com/jiangshengdev/halving-lines-28/blob/main/preprint/halving-lines.pdf"
+    license: CC-BY-4.0
+    notes: "Author manuscript dated 1 January 2027, Git edition. PDF SHA-256 9e89d72d5e8cc85f596e1823885369e6ad9f4d460ac86c2fe6fe16c5ffdd2fe4."

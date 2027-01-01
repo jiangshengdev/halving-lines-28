@@ -16,8 +16,8 @@
 \pdftrailerid{}
 \pdfsuppressptexinfo=15
 \hypersetup{pdftitle={The maximum number of halving lines on 28 points},
-  pdfauthor={Halving Lines on 28 Points},
-  pdfsubject={AI-assisted research preprint and Lean 4 formalization, version 1, 23 December 2026. No human peer review.},
+  pdfauthor={Jiang Sheng},
+  pdfsubject={Preprint, version 3, 1 January 2027. AI-generated under human direction. No human peer review.},
   pdfcreator={LaTeX},pdfproducer={pdfTeX}}
 \pagestyle{plain}
 \setcounter{secnumdepth}{1}
@@ -30,10 +30,14 @@
 \newcommand{\tr}{\mathcal T}
 \newcommand{\Guide}[1]{\par\smallskip\noindent{\small\raggedright\textit{Lean}\enspace #1\par}}
 \title{The maximum number of halving lines\\on 28 points}
-\author{Halving Lines on 28 Points}
-\date{23 December 2026}
-\thanks{Research preprint\enspace/\enspace Version 1.}
-\dedicatory{AI-assisted research preprint\quad\(\bullet\)\quad No human peer review}
+\author{Jiang Sheng}
+\date{1 January 2027 \quad (Version 3)}
+\thanks{Jiang Sheng (family name Jiang). \href{https://orcid.org/0009-0006-4414-2264}{ORCID 0009-0006-4414-2264}.}
+\thanks{Corrections and reproducibility: \href{mailto:jiangshengdev@outlook.com}{\texttt{jiangshengdev@outlook.com}} or \href{https://github.com/jiangshengdev/halving-lines-28/issues}{GitHub Issues}.}
+\thanks{\href{https://hexagonmath.org/2612.09142}{Hexagon 2612.09142} \enspace$\cdot$\enspace \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} \enspace$\cdot$\enspace \href{https://github.com/jiangshengdev/halving-lines-28/tree/0142fc7493bbbba475e6475d66f8d9d518290e05}{Lean proof (MIT), revision \texttt{0142fc74}}.}
+\subjclass[2020]{52C10}
+\keywords{Halving lines, allowable sequences, discrete geometry, $k$-sets, Lean 4}
+\dedicatory{AI-generated under human direction\quad\(\bullet\)\quad No human peer review}
 \begin{document}
 \begin{abstract}
 We prove that 28 points in general position in the real plane determine
@@ -93,9 +97,6 @@ the line through the exchanged pair has $r-1$ and $n-r-1$ points on its two side
 A reduced reversal reverses the order by adjacent exchanges, meeting each pair once.
 After omitting idle steps, it suffices to prove $H\le63$ for the number $H$ of gate 14
 exchanges in \emph{every} reduced reversal on 28 labels.
-
-{\small\lead{AI contributions.} OpenAI Codex helped develop the proof and Lean formalization.
-Claude and Gemini independently reviewed the computational proof. No provider endorsement is implied.\par}
 
 \Guide{See \name{H28.halving\_lines\_28}, \name{Certificate}, \name{Lower}, \name{Projection}, \name{Geometry} and \name{Affine}.}
 
@@ -473,6 +474,19 @@ to rebuild the proofs and replay them in an empty environment. Replay is a
 separate run of the same Lean kernel implementation. The exposition and any
 question of priority remain open to independent review.
 
+\section*{Authorship and reproducibility}
+The first two editions carried the project byline \emph{Halving Lines on 28 Points}.
+Jiang Sheng directed the research and requested independent checks. He cannot
+independently verify the complete argument. OpenAI Codex developed most of the
+proof and formalization, prepared the verification tools and helped write the
+paper. Claude and Gemini independently reviewed the mathematical reduction
+and finite computation. These were AI reviews. Exact backend versions were
+not independently verified. No provider endorsement is implied.
+
+For the Lean 4.37.0 proof and its certificates, use the exact revision
+in~\cite{software}. The project software is MIT-licensed. The article is
+licensed under Creative Commons Attribution 4.0 International.
+
 \begingroup
 \small
 \renewcommand{\refname}{References}
@@ -487,6 +501,11 @@ $n\le27$. \emph{Electronic Notes in Discrete Mathematics} 30 (2008), 261--266.
 \bibitem{goodman} J.\,E. Goodman and R. Pollack. On the combinatorial classification of
 nondegenerate configurations in the plane. \emph{Journal of Combinatorial Theory,
 Series A} 29 (1980), 220--235.
+\href{https://doi.org/10.1016/0097-3165(80)90011-4}{doi:10.1016/0097-3165(80)90011-4}.
+\bibitem{software} Halving Lines on 28 Points.
+\emph{The maximum number of halving lines on 28 points}. Lean formalization
+and verification tools (2026). \href{https://github.com/jiangshengdev/halving-lines-28/tree/0142fc7493bbbba475e6475d66f8d9d518290e05}{GitHub},
+revision \texttt{0142fc7493bbbba475e6475d66f8d9d518290e05}.
 \end{thebibliography}
 \endgroup
 \end{document}
