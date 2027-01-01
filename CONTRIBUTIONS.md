@@ -29,7 +29,7 @@ The `preferred-citation` entry in [CITATION.cff](CITATION.cff) records Jiang as 
 
 Credit **Halving Lines on 28 Points** for the Lean formalization of `H28.halving_lines_28`. Include the exact commit used to reproduce the result. For example, the [Lean 4.37.0 proof snapshot](https://github.com/jiangshengdev/halving-lines-28/tree/0142fc7493bbbba475e6475d66f8d9d518290e05) is commit `0142fc7493bbbba475e6475d66f8d9d518290e05`.
 
-The top-level software version and date in [CITATION.cff](CITATION.cff) identify the [original Lean 4.19.0 software release](https://github.com/jiangshengdev/halving-lines-28/tree/4fa7f19ef01f54652182fbde4fc8e8e482bf5dfb), version 1 of 23 December 2026. The paper has its own version history. You can also record the SHA-256 digest of the checksum manifest from your checkout.
+The top-level software entry in [CITATION.cff](CITATION.cff) identifies this Lean 4.37.0 snapshot, which added the [MIT license](https://github.com/jiangshengdev/halving-lines-28/blob/0142fc7493bbbba475e6475d66f8d9d518290e05/LICENSE). The [original Lean 4.19.0 release](https://github.com/jiangshengdev/halving-lines-28/tree/4fa7f19ef01f54652182fbde4fc8e8e482bf5dfb) (tag `v1.0.0`, 23 December 2026) [stated that no distribution license had been selected](https://github.com/jiangshengdev/halving-lines-28/blob/4fa7f19ef01f54652182fbde4fc8e8e482bf5dfb/CONTRIBUTIONS.md). The paper has its own version history. You can also record the SHA-256 digest of the checksum manifest from your checkout.
 
 ~~~bash
 sha256sum SHA256SUMS

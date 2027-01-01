@@ -4,10 +4,7 @@ message: "The preferred citation is for the published Hexagon version 3. Please 
 title: "The maximum number of halving lines on 28 points"
 authors:
   - name: "Halving Lines on 28 Points"
-# The version and release date identify the original software snapshot.
-version: "1"
-date-released: '2026-12-23'
-# The software license covers the current branch as described in CONTRIBUTIONS.md.
+commit: "0142fc7493bbbba475e6475d66f8d9d518290e05"
 license: MIT
 repository-code: "https://github.com/jiangshengdev/halving-lines-28"
 preferred-citation:
@@ -28,7 +25,7 @@ preferred-citation:
       value: 'hexagon:2612.09142v3'
   url: "https://hexagonmath.org/2612.09142v3"
   license: CC-BY-4.0
-abstract: "The maximum number of distinct lines that divide 28 real planar points in general position into two open half-planes of 13 points each is 63. The accompanying Lean 4 proof verifies attainment, the universal upper bound and the finite exclusion. The AI-assisted research preprint and formalization are publicly available. The preprint has not undergone human peer review."
+abstract: "The maximum number of distinct lines that divide 28 real planar points in general position into two open half-planes of 13 points each is 63. The accompanying Lean 4 proof verifies attainment, the universal upper bound and the finite exclusion. The preprint was AI-generated under Jiang Sheng’s direction. The author has not independently verified the full proof. The preprint has not undergone human peer review."
 keywords:
   - discrete geometry
   - halving lines
