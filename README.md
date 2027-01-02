@@ -18,32 +18,6 @@ Hexagon published [Jiang Sheng](https://orcid.org/0009-0006-4414-2264)’s prepr
 
 This **AI-generated research preprint** and its Lean 4 formalization are publicly available. OpenAI Codex developed most of the proof and formalization under Jiang Sheng’s direction. The human submitter has not independently verified the full proof. Claude and Gemini independently reviewed the computational proof. The preprint has not undergone human peer review. See [contributions, citation and reuse](CONTRIBUTIONS.md) for the scope of these checks and the project’s attribution policy.
 
-## Migration to Lean 4.37.0
-
-The [original source](https://github.com/jiangshengdev/halving-lines-28/tree/4fa7f19ef01f54652182fbde4fc8e8e482bf5dfb)
-and [original verification](https://github.com/jiangshengdev/halving-lines-28/actions/runs/52104246458)
-use Lean 4.19.0. The CI head `2018fe60726fe1eb0676f0513822b23e86495f3d`
-adds only the workflow file to that source snapshot. The original [Hexagon v1 preprint by Jiang Sheng](https://hexagonmath.org/2612.09142v1)
-describes the AI contribution and lack of independent human verification.
-The entire Lean development now uses the module system. The 100 binary
-tables are unchanged. To limit the cost of decimal conversion during export,
-the elaborator expresses each table as a sum of shifted numerals of at most
-512 bytes each.
-
-[Challenge](lean/Challenge.lean) imports two Mathlib modules and states the
-original theorem directly. Its deliberate statement hole belongs only to
-the comparison target. [Solution](lean/Solution.lean) imports the full proof
-of the result and applies it at the same type. For local comparison, start
-from a fresh checkout on Linux with bubblewrap and run
-`cd lean && lake comparator --config comparator.json`.
-For comparison from exports, use [the local check script](lean/tools/compare-exports.sh)
-on a trusted checkout. It builds the project, exports the selected declaration
-and runs Comparator with its built-in sandbox. It also checks the Solution
-in con-ron and NanoDa. The negative controls change 63 to 64, supply a
-deliberate hole in place of the proof, and clear one table in a temporary
-copy. In that copy Lean proves the relevant Boolean check returns false.
-The [Palomar preflight](https://github.com/jiangshengdev/halving-lines-28/actions/runs/52189005384) ran on the [frozen proof snapshot](https://github.com/jiangshengdev/halving-lines-28/tree/0142fc7493bbbba475e6475d66f8d9d518290e05). The regular workflow below runs independently of Palomar.
-
 ## What Lean proves
 
 [`H28.halving_lines_28`](lean/H28/Plane.lean) states the result using real arithmetic and finite sets. It counts distinct zero sets of all real affine equations with a nonzero normal vector. Equal lines count once. The conclusion `IsGreatest … 63` combines attainment with a universal upper bound.
@@ -86,8 +60,16 @@ PASS  Clean build, theorem statements, axioms, proof routes and replay all match
 | `python3 -I -B -S lean/tools/check_regeneration.py` | All 113 generated proof and certificate files agree byte for byte |
 | `./preprint/build.sh --check` | The rebuilt PDF is identical in the [documented typesetting environment](preprint/README.md) |
 
+For an optional comparison, [Challenge](lean/Challenge.lean) states the theorem with a deliberate hole confined to the comparison target. [Solution](lean/Solution.lean) applies the full proof at the same type. On Linux with bubblewrap, run `cd lean && lake comparator --config comparator.json` from a fresh checkout.
+
+For export checks, run [the comparison script](lean/tools/compare-exports.sh) from a trusted checkout. It uses Comparator’s sandbox, checks Solution with con-ron and NanoDa, and tests a changed bound, a missing proof and a cleared table. To limit decimal conversion costs, the elaborator represents each of the 100 unchanged binary tables as a sum of shifted numerals of at most 512 bytes each.
+
+The [Palomar preflight](https://github.com/jiangshengdev/halving-lines-28/actions/runs/52189005384) checked the [frozen proof snapshot](https://github.com/jiangshengdev/halving-lines-28/tree/0142fc7493bbbba475e6475d66f8d9d518290e05) separately from the regular workflow.
+
 The [verification notes](audit/README.md) explain the trust boundary, all 201 theorem roots and the 75,136 finite cases.
 
 ## Citation and reuse
+
+The [original Lean 4.19.0 source](https://github.com/jiangshengdev/halving-lines-28/tree/4fa7f19ef01f54652182fbde4fc8e8e482bf5dfb) was [verified](https://github.com/jiangshengdev/halving-lines-28/actions/runs/52104246458) before the Lean 4.37.0 port on a [revision adding only the CI workflow](https://github.com/jiangshengdev/halving-lines-28/commit/2018fe60726fe1eb0676f0513822b23e86495f3d).
 
 The [preferred citation](CITATION.cff) credits **Jiang Sheng** for the [Hexagon v3 paper](https://hexagonmath.org/2612.09142v3), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cite the proof separately under **Halving Lines on 28 Points** and include the exact Git commit you used. The [citation guide](CONTRIBUTIONS.md#how-to-cite-this-result) distinguishes the historical software release from the current Lean 4.37.0 proof. The [MIT License](LICENSE) covers the formalization code and certificates in this branch as detailed in [Reuse](CONTRIBUTIONS.md#reuse).
