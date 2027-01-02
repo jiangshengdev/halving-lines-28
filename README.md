@@ -1,5 +1,7 @@
 # The maximum number of halving lines on 28 points
 
+[![H28 clean build and kernel replay](https://github.com/jiangshengdev/halving-lines-28/actions/workflows/verify-h28.yml/badge.svg?branch=main)](https://github.com/jiangshengdev/halving-lines-28/actions/workflows/verify-h28.yml) · Latest run on `main` (may predate HEAD)
+
 **[Version 3 manuscript](preprint/halving-lines.pdf) · 1 January 2027** · [TeX and version history](preprint/README.md)
 
 This repository revision updates publication information and preserves the mathematics and [proof snapshot](https://github.com/jiangshengdev/halving-lines-28/tree/0142fc7493bbbba475e6475d66f8d9d518290e05). The preferred citation identifies the [published Hexagon v3](https://hexagonmath.org/2612.09142v3).
